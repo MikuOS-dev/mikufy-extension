@@ -148,14 +148,95 @@
       })
       .then(css => {
         if (css && enabled) {
-          if (site === 'google') {
-            const logoUrl = browser.runtime.getURL('src/icons/png/mikugoogle.png');
-            css = css.replace(/\/\*MIKU_GOOGLE_LOGO_URL\*\//g, logoUrl);
-          }
           injectStyle(STYLE_ID, css);
+          if (site === 'google') {
+            injectGoogleLogo();
+          }
         }
       })
       .catch(() => {});
+  }
+
+  function injectGoogleLogo() {
+    if (document.getElementById('mikufy-google-logo')) return;
+
+    const logoUrl = browser.runtime.getURL('src/icons/png/mikugoogle.png');
+
+    const logoSelectors = [
+      '#hplogo',
+      'div.nDcEnd',
+      'div#logo',
+      'div[data-ovrflw] img[alt="Google"]',
+      'img[alt="Google"]',
+      'img[data-src*="googlelogo"]',
+      'div#rlogo img',
+      'header#gb img[alt="Google"]'
+    ];
+
+    for (const selector of logoSelectors) {
+      const el = document.querySelector(selector);
+      if (el) {
+        if (el.tagName === 'IMG') {
+          el.style.display = 'none';
+          const parent = el.parentElement;
+          if (parent) {
+            const img = document.createElement('img');
+            img.src = logoUrl;
+            img.alt = 'Google';
+            img.id = 'mikufy-google-logo';
+            img.className = el.closest('#rlogo') ? 'mikufy-google-logo-small' : 'mikufy-google-logo';
+            parent.insertBefore(img, el);
+          }
+        } else {
+          el.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = logoUrl;
+          img.alt = 'Google';
+          img.id = 'mikufy-google-logo';
+          img.className = 'mikufy-google-logo';
+          el.appendChild(img);
+        }
+        return;
+      }
+    }
+
+    const googleObserver = new MutationObserver((mutations, obs) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          for (const selector of logoSelectors) {
+            const el = node.matches && node.matches(selector) ? node : (node.querySelector && node.querySelector(selector));
+            if (el) {
+              if (el.tagName === 'IMG') {
+                el.style.display = 'none';
+                const parent = el.parentElement;
+                if (parent) {
+                  const img = document.createElement('img');
+                  img.src = logoUrl;
+                  img.alt = 'Google';
+                  img.id = 'mikufy-google-logo';
+                  img.className = 'mikufy-google-logo';
+                  parent.insertBefore(img, el);
+                }
+              } else {
+                el.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = logoUrl;
+                img.alt = 'Google';
+                img.id = 'mikufy-google-logo';
+                img.className = 'mikufy-google-logo';
+                el.appendChild(img);
+              }
+              obs.disconnect();
+              return;
+            }
+          }
+        }
+      }
+    });
+
+    googleObserver.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(() => googleObserver.disconnect(), 10000);
   }
 
   async function loadState() {
