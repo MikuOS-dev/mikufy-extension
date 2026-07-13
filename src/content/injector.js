@@ -148,6 +148,10 @@
       })
       .then(css => {
         if (css && enabled) {
+          if (site === 'google') {
+            const logoUrl = browser.runtime.getURL('src/icons/png/mikugoogle.png');
+            css = css.replace(/\/\*MIKU_GOOGLE_LOGO_URL\*\//g, logoUrl);
+          }
           injectStyle(STYLE_ID, css);
         }
       })

@@ -46,6 +46,7 @@
 
   "web_accessible_resources": [
     "src/icons/png/*.png",
+    "src/icons/png/mikugoogle.png",
     "src/content/sites/*.css",
     "src/themes/*.js",
     "src/newtab/assets/backgrounds/*",
