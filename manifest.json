@@ -45,7 +45,6 @@
   },
 
   "web_accessible_resources": [
-    "src/icons/svg/*.svg",
     "src/icons/png/*.png",
     "src/content/sites/*.css",
     "src/themes/*.js",

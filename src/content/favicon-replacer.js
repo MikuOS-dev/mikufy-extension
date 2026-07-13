@@ -28,12 +28,12 @@
     return browser.runtime.getURL(`src/icons/png/${iconName}-32.png`);
   }
 
-  function getSvgUrl(iconName) {
-    return browser.runtime.getURL(`src/icons/svg/${iconName}.svg`);
+  function getFullUrl(iconName) {
+    return browser.runtime.getURL(`src/icons/png/${iconName}.png`);
   }
 
   function getIconUrl(iconName) {
-    return getSvgUrl(iconName);
+    return getPngUrl(iconName);
   }
 
   function getSiteKey(hostname) {
@@ -57,12 +57,13 @@
     if (!mikufyLink) {
       const link = document.createElement('link');
       link.rel = 'icon';
-      link.type = 'image/svg+xml';
+      link.type = 'image/png';
       link.href = url;
       link.setAttribute(MIKUFY_ATTR, 'true');
       (document.head || document.documentElement).appendChild(link);
     } else {
       mikufyLink.href = url;
+      mikufyLink.type = 'image/png';
     }
   }
 

@@ -125,9 +125,9 @@
       const iconDiv = document.createElement('div');
       iconDiv.className = 'quick-link-icon';
 
-      const svgPath = `../icons/svg/${link.icon}.svg`;
+      const pngPath = `../icons/png/${link.icon}-48.png`;
       const img = new Image();
-      img.src = svgPath;
+      img.src = pngPath;
       img.alt = link.name;
       img.onerror = () => {
         img.remove();
