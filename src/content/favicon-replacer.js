@@ -1,4 +1,4 @@
-/* Mikufy Favicon Replacer - Replaces site favicons with Miku-themed versions */
+/* Mikufy Favicon Replacer v2 - Robust favicon replacement */
 (() => {
   'use strict';
 
@@ -23,93 +23,114 @@
   const MIKUFY_ATTR = 'data-mikufy-favicon';
   let enabled = true;
   let observer = null;
+  let iconName = null;
 
-  function getPngUrl(iconName) {
-    return browser.runtime.getURL(`src/icons/png/${iconName}-32.png`);
-  }
-
-  function getFullUrl(iconName) {
-    return browser.runtime.getURL(`src/icons/png/${iconName}.png`);
-  }
-
-  function getIconUrl(iconName) {
-    return getPngUrl(iconName);
+  function getIconUrl(name) {
+    return browser.runtime.getURL(`src/icons/png/${name}-32.png`);
   }
 
   function getSiteKey(hostname) {
+    if (!hostname) return null;
     const lower = hostname.toLowerCase();
+
     if (DOMAIN_ICON_MAP[lower]) return DOMAIN_ICON_MAP[lower];
 
     for (const domain of Object.keys(DOMAIN_ICON_MAP)) {
-      if (lower.endsWith('.' + domain) || lower === domain) {
+      if (lower.endsWith('.' + domain)) {
         return DOMAIN_ICON_MAP[domain];
       }
     }
     return null;
   }
 
-  function replaceLinkIcon(iconName) {
-    const url = getIconUrl(iconName);
+  function isFaviconLink(el) {
+    if (!(el instanceof HTMLLinkElement)) return false;
+    const rel = (el.getAttribute('rel') || '').toLowerCase();
+    return rel.includes('icon') || rel === 'shortcut icon';
+  }
 
-    const mikufyLink = document.querySelector(`link[rel~="icon"][${MIKUFY_ATTR}]`);
-    if (mikufyLink && mikufyLink.href === url) return;
+  function removeAllOriginalFavicons() {
+    const links = document.querySelectorAll('link[rel~="icon"]');
+    links.forEach(link => {
+      if (!link.hasAttribute(MIKUFY_ATTR)) {
+        link.setAttribute('data-mikufy-original-href', link.href || '');
+        link.setAttribute('data-mikufy-original-rel', link.getAttribute('rel') || '');
+        link.remove();
+      }
+    });
+  }
 
-    if (!mikufyLink) {
-      const link = document.createElement('link');
+  function setMikufyFavicon(name) {
+    const url = getIconUrl(name);
+
+    let link = document.querySelector(`link[rel="icon"][${MIKUFY_ATTR}]`);
+    if (!link) {
+      link = document.createElement('link');
       link.rel = 'icon';
       link.type = 'image/png';
       link.href = url;
       link.setAttribute(MIKUFY_ATTR, 'true');
       (document.head || document.documentElement).appendChild(link);
-    } else {
-      mikufyLink.href = url;
-      mikufyLink.type = 'image/png';
+    } else if (link.href !== url) {
+      link.href = url;
     }
   }
 
-  function restoreOriginalFavicon() {
-    const mikufyLink = document.querySelector(`link[rel~="icon"][${MIKUFY_ATTR}]`);
-    if (mikufyLink) mikufyLink.remove();
+  function applyFavicon() {
+    if (!enabled || !iconName) return;
+
+    removeAllOriginalFavicons();
+    setMikufyFavicon(iconName);
   }
 
-  function processExistingIcons() {
-    if (!enabled) return;
+  function removeMikufyFavicon() {
+    const link = document.querySelector(`link[rel="icon"][${MIKUFY_ATTR}]`);
+    if (link) link.remove();
 
-    const iconName = getSiteKey(window.location.hostname);
-    if (!iconName) return;
-
-    const icons = document.querySelectorAll('link[rel~="icon"]');
-    icons.forEach(icon => {
-      if (!icon.hasAttribute(MIKUFY_ATTR)) {
-        icon.setAttribute('data-mikufy-original-href', icon.href);
+    document.querySelectorAll('link[data-mikufy-original-href]').forEach(link => {
+      const origHref = link.getAttribute('data-mikufy-original-href');
+      const origRel = link.getAttribute('data-mikufy-original-rel') || 'icon';
+      if (origHref) {
+        link.href = origHref;
+        link.rel = origRel;
       }
     });
-
-    replaceLinkIcon(iconName);
   }
 
   function startObserver() {
     if (observer) return;
 
     observer = new MutationObserver((mutations) => {
-      if (!enabled) return;
+      if (!enabled || !iconName) return;
+
+      let needsReapply = false;
 
       for (const mutation of mutations) {
-        for (const node of mutation.addedNodes) {
-          if (node.nodeName === 'LINK' && node.rel && node.rel.includes('icon')) {
-            const iconName = getSiteKey(window.location.hostname);
-            if (iconName) {
-              node.setAttribute('data-mikufy-original-href', node.href);
-              replaceLinkIcon(iconName);
+        if (mutation.type === 'childList') {
+          for (const node of mutation.addedNodes) {
+            if (node instanceof HTMLLinkElement && isFaviconLink(node)) {
+              needsReapply = true;
+              break;
             }
           }
+        } else if (mutation.type === 'attributes' && mutation.attributeName === 'href') {
+          if (isFaviconLink(mutation.target) && !mutation.target.hasAttribute(MIKUFY_ATTR)) {
+            needsReapply = true;
+          }
         }
+        if (needsReapply) break;
+      }
+
+      if (needsReapply) {
+        applyFavicon();
       }
     });
 
     observer.observe(document.documentElement, {
       childList: true,
-      subtree: true
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['href', 'rel']
     });
   }
 
@@ -131,12 +152,13 @@
   }
 
   function apply() {
-    if (enabled) {
-      processExistingIcons();
+    iconName = getSiteKey(window.location.hostname);
+    if (enabled && iconName) {
+      applyFavicon();
       startObserver();
     } else {
       stopObserver();
-      restoreOriginalFavicon();
+      removeMikufyFavicon();
     }
   }
 
@@ -144,8 +166,11 @@
     if (area !== 'local') return;
     if (changes['mikufy_settings']) {
       const settings = changes['mikufy_settings'].newValue || {};
+      const wasEnabled = enabled;
       enabled = settings.enableFavicons !== false;
-      apply();
+      if (wasEnabled !== enabled) {
+        apply();
+      }
     }
   });
 
