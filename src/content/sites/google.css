@@ -1,0 +1,150 @@
+/* Mikufy - Google Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Header bar */
+header[role="banner"],
+div#gb,
+.t1yQgd,
+.xg436,
+header {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Search bar */
+div.A8SBwf,
+.LS87qb,
+.RNNXgb,
+.gLFyf,
+.fUnyEc {
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  background-color: var(--mikufy-background) !important;
+  box-shadow: 0 1px 6px var(--mikufy-shadow) !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div.A8SBwf:focus-within,
+.LS87qb:focus-within,
+.RNNXgb:focus-within {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow), 0 0 0 2px var(--mikufy-primary) !important;
+}
+
+/* Search buttons */
+.gNO89b,
+.LgbsSe,
+input[type="submit"] {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+.gNO89b:hover,
+.LgbsSe:hover,
+input[type="submit"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Search results links */
+a {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+a:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Result titles */
+h3,
+.VuuXrf {
+  color: var(--mikufy-primary) !important;
+}
+
+h3:hover,
+.VuuXrf:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Featured snippet / knowledge panel */
+.kno-rdesc,
+kp-wholepage,
+.WpKAof,
+div[role="complementary"] {
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Bottom pagination */
+#botstuff,
+#bfoot {
+  border-top-color: var(--mikufy-border) !important;
+}
+
+/* Filter chips */
+.b2Rnsc,
+.nkMYBc,
+.MfpYgb {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), border-color var(--mikufy-transition);
+}
+
+.b2Rnsc:hover,
+.nkMYBc:hover,
+.MfpYgb:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  border-color: var(--mikufy-border-hover) !important;
+}
+
+.b2Rnsc.selected,
+.nkMYBc.selected,
+.MfpYgb[aria-checked="true"] {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Google logo filter */
+div.nDcEnd {
+  filter: hue-rotate(140deg) saturate(1.4);
+}
+
+/* Suggestion chips in search */
+div.b2Rnsc,
+div.OlSCob {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: 20px !important;
+}
+
+/* "People also ask" */
+div.AQY9N,
+div[data-attrid="wa:/description"],
+div[role="heading"][aria-level="3"] {
+  color: var(--mikufy-text) !important;
+}
+
+div[jsname="I6a5gc"] {
+  border-color: var(--mikufy-border) !important;
+}
+
+/* Right panel / knowledge graph */
+div.rVgknb,
+div.iKjNDf,
+div.M8OgIe {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Subtle glow on focused search */
+div.dRRLxd {
+  box-shadow: 0 2px 12px var(--mikufy-shadow-glow) !important;
+}

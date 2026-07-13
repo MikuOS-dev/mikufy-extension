@@ -1,0 +1,36 @@
+{
+  "extName": { "message": "Mikufy - Seu Navegador Temático Miku", "description": "Extension name" },
+  "extDescription": { "message": "Transforme seu navegador com temas da Hatsune Miku! Nova aba personalizada, sites tematizados, ícones personalizados e mais.", "description": "Extension description" },
+
+  "themeClassic": { "message": "Miku Clássica", "description": "Classic Miku theme name" },
+  "themeBrazilian": { "message": "Miku Brasileira", "description": "Brazilian Miku theme name" },
+  "themeVampire": { "message": "Miku Vampira", "description": "Vampire Miku theme name" },
+  "themeTeto": { "message": "Kasane Teto", "description": "Kasane Teto theme name" },
+
+  "settings": { "message": "Configurações", "description": "Settings" },
+  "general": { "message": "Geral", "description": "General" },
+  "appearance": { "message": "Aparência", "description": "Appearance" },
+  "themes": { "message": "Temas", "description": "Themes" },
+  "sites": { "message": "Sites", "description": "Sites" },
+  "newTab": { "message": "Nova Aba", "description": "New Tab" },
+  "music": { "message": "Música", "description": "Music" },
+  "notifications": { "message": "Notificações", "description": "Notifications" },
+  "language": { "message": "Idioma", "description": "Language" },
+  "about": { "message": "Sobre", "description": "About" },
+
+  "enableFavicons": { "message": "Habilitar favicons personalizados", "description": "Enable custom favicons" },
+  "enableColorTheme": { "message": "Habilitar temas de cores nos sites", "description": "Enable color themes on sites" },
+  "enableNotifications": { "message": "Habilitar notificações", "description": "Enable notifications" },
+  "enableAnimations": { "message": "Habilitar animações", "description": "Enable animations" },
+  "enableMusicPlayer": { "message": "Habilitar player de música", "description": "Enable music player" },
+
+  "searchPlaceholder": { "message": "Pesquisar na web...", "description": "Search placeholder" },
+  "quickLinks": { "message": "Links Rápidos", "description": "Quick Links" },
+  "todoList": { "message": "Lista de Tarefas", "description": "Todo List" },
+  "notes": { "message": "Notas", "description": "Notes" },
+  "addNote": { "message": "Adicionar nota...", "description": "Add note" },
+  "addTodo": { "message": "Adicionar tarefa...", "description": "Add todo" },
+
+  "welcome": { "message": "Bem-vindo ao Mikufy!", "description": "Welcome message" },
+  "version": { "message": "Versão", "description": "Version" }
+}

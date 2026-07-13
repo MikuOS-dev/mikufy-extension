@@ -1,0 +1,64 @@
+{
+  "manifest_version": 2,
+  "name": "Mikufy",
+  "default_locale": "pt_BR",
+  "version": "0.1.0",
+  "description": "Transform your browser with Hatsune Miku themes! Custom new tab, themed sites, personalized icons and more.",
+  "author": "Mikufy Team",
+  "homepage_url": "https://github.com/peuborges/Mikufy-Extension",
+
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "notifications",
+    "alarms",
+    "<all_urls>"
+  ],
+
+  "background": {
+    "scripts": ["src/utils/browser-polyfill.js", "src/background/background.js"],
+    "persistent": false
+  },
+
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    },
+    "default_title": "Mikufy",
+    "default_popup": "src/popup/popup.html"
+  },
+
+  "chrome_url_overrides": {
+    "newtab": "src/newtab/newtab.html"
+  },
+
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+
+  "web_accessible_resources": [
+    "src/icons/svg/*.svg",
+    "src/icons/png/*.png",
+    "src/content/sites/*.css",
+    "src/themes/*.js",
+    "src/newtab/assets/backgrounds/*",
+    "src/utils/*.js"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/utils/browser-polyfill.js", "src/content/injector.js", "src/content/favicon-replacer.js"],
+      "css": ["src/content/base.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

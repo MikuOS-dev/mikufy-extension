@@ -1,0 +1,36 @@
+{
+  "extName": { "message": "Mikufy - Your Miku-Themed Browser", "description": "Extension name" },
+  "extDescription": { "message": "Transform your browser with Hatsune Miku themes! Custom new tab, themed sites, personalized icons and more.", "description": "Extension description" },
+
+  "themeClassic": { "message": "Classic Miku", "description": "Classic Miku theme name" },
+  "themeBrazilian": { "message": "Brazilian Miku", "description": "Brazilian Miku theme name" },
+  "themeVampire": { "message": "Vampire Miku", "description": "Vampire Miku theme name" },
+  "themeTeto": { "message": "Kasane Teto", "description": "Kasane Teto theme name" },
+
+  "settings": { "message": "Settings", "description": "Settings" },
+  "general": { "message": "General", "description": "General" },
+  "appearance": { "message": "Appearance", "description": "Appearance" },
+  "themes": { "message": "Themes", "description": "Themes" },
+  "sites": { "message": "Sites", "description": "Sites" },
+  "newTab": { "message": "New Tab", "description": "New Tab" },
+  "music": { "message": "Music", "description": "Music" },
+  "notifications": { "message": "Notifications", "description": "Notifications" },
+  "language": { "message": "Language", "description": "Language" },
+  "about": { "message": "About", "description": "About" },
+
+  "enableFavicons": { "message": "Enable custom favicons", "description": "Enable custom favicons" },
+  "enableColorTheme": { "message": "Enable color themes on sites", "description": "Enable color themes on sites" },
+  "enableNotifications": { "message": "Enable notifications", "description": "Enable notifications" },
+  "enableAnimations": { "message": "Enable animations", "description": "Enable animations" },
+  "enableMusicPlayer": { "message": "Enable music player", "description": "Enable music player" },
+
+  "searchPlaceholder": { "message": "Search the web...", "description": "Search placeholder" },
+  "quickLinks": { "message": "Quick Links", "description": "Quick Links" },
+  "todoList": { "message": "Todo List", "description": "Todo List" },
+  "notes": { "message": "Notes", "description": "Notes" },
+  "addNote": { "message": "Add note...", "description": "Add note" },
+  "addTodo": { "message": "Add todo...", "description": "Add todo" },
+
+  "welcome": { "message": "Welcome to Mikufy!", "description": "Welcome message" },
+  "version": { "message": "Version", "description": "Version" }
+}

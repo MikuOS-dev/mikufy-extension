@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikufy - Configurações</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+
+  <div class="options-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/>
+              <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="Rajdhani, sans-serif">M</text>
+            </svg>
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">Mikufy</span>
+            <span class="sidebar-brand-sub">Configurações</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-section="geral">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Geral</span>
+        </button>
+        <button class="nav-item" data-section="aparencia">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span>Aparência</span>
+        </button>
+        <button class="nav-item" data-section="temas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Temas</span>
+        </button>
+        <button class="nav-item" data-section="sites">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Sites</span>
+        </button>
+        <button class="nav-item" data-section="nova-aba">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Nova Aba</span>
+        </button>
+        <button class="nav-item" data-section="musica">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Música</span>
+        </button>
+        <button class="nav-item" data-section="notificacoes">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Notificações</span>
+        </button>
+        <button class="nav-item" data-section="idioma">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Idioma</span>
+        </button>
+        <button class="nav-item" data-section="sobre">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Sobre</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-export-btn" id="btn-export" title="Exportar configurações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="sidebar-import-btn" id="btn-import" title="Importar configurações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </button>
+        <input type="file" id="import-file-input" accept=".json" style="display:none">
+      </div>
+    </aside>
+
+    <!-- Mobile top bar -->
+    <div class="mobile-topbar" id="mobile-topbar">
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="mobile-topbar-title" id="mobile-topbar-title">Geral</span>
+    </div>
+
+    <!-- Content Area -->
+    <main class="content" id="content">
+
+      <!-- ===== GERAL ===== -->
+      <section class="settings-section active" id="section-geral">
+        <div class="section-header">
+          <h2 class="section-title">Geral</h2>
+          <p class="section-desc">Configurações gerais da extensão Mikufy</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Funcionalidades</h3>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Favicons personalizados</span>
+              <span class="toggle-desc">Substitui os ícones dos sites por versões temáticas</span>
+            </div>
+            <input type="checkbox" id="toggle-favicons" class="toggle-input" data-setting="enableFavicons">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Temas de cores nos sites</span>
+              <span class="toggle-desc">Aplica cores do tema ativo nos sites visitados</span>
+            </div>
+            <input type="checkbox" id="toggle-color-theme" class="toggle-input" data-setting="enableColorTheme">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Animações</span>
+              <span class="toggle-desc">Ativa efeitos de animação na interface</span>
+            </div>
+            <input type="checkbox" id="toggle-animations" class="toggle-input" data-setting="animationsEnabled">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Player de música</span>
+              <span class="toggle-desc">Exibe o player de música na nova aba</span>
+            </div>
+            <input type="checkbox" id="toggle-music-player" class="toggle-input" data-setting="enableMusicPlayer">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Nova aba personalizada</span>
+              <span class="toggle-desc">Substitui a nova aba padrão pela página Mikufy</span>
+            </div>
+            <input type="checkbox" id="toggle-new-tab" class="toggle-input" data-setting="enableNewTab">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Relógio</h3>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">Formato do relógio</span>
+              <span class="setting-desc">Escolha entre formato de 12 ou 24 horas</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="select-clock-format" class="select-input" data-setting="clockFormat">
+                <option value="24h">24 horas</option>
+                <option value="12h">12 horas (AM/PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Mostrar segundos</span>
+              <span class="toggle-desc">Exibe os segundos no relógio da nova aba</span>
+            </div>
+            <input type="checkbox" id="toggle-seconds" class="toggle-input" data-setting="showSeconds">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Dados</h3>
+          <div class="action-row">
+            <button class="btn btn-secondary" id="btn-reset-settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Restaurar padrões
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APARÊNCIA ===== -->
+      <section class="settings-section" id="section-aparencia">
+        <div class="section-header">
+          <h2 class="section-title">Aparência</h2>
+          <p class="section-desc">Personalize a aparência visual do Mikufy</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Tema Ativo</h3>
+          <div class="theme-preview-grid" id="theme-preview-grid">
+            <button class="theme-preview-card active" data-theme="classic">
+              <div class="theme-preview-colors">
+                <span class="theme-swatch" style="background:#39C5BB"></span>
+                <span class="theme-swatch" style="background:#E83F6F"></span>
+                <span class="theme-swatch" style="background:#FFFFFF"></span>
+              </div>
+              <span class="theme-preview-name">Miku Clássica</span>
+              <span class="theme-preview-desc">Turquesa icônica</span>
+            </button>
+            <button class="theme-preview-card theme-preview-locked" data-theme="brazilian" disabled>
+              <div class="theme-preview-colors">
+                <span class="theme-swatch" style="background:#009C3B"></span>
+                <span class="theme-swatch" style="background:#FFDF00"></span>
+                <span class="theme-swatch" style="background:#002776"></span>
+              </div>
+              <span class="theme-preview-name">Miku Brasileira</span>
+              <span class="theme-preview-desc">Vibração do Brasil</span>
+              <span class="theme-preview-soon">Em breve</span>
+            </button>
+            <button class="theme-preview-card theme-preview-locked" data-theme="vampire" disabled>
+              <div class="theme-preview-colors">
+                <span class="theme-swatch" style="background:#8B0000"></span>
+                <span class="theme-swatch" style="background:#C0C0C0"></span>
+                <span class="theme-swatch" style="background:#FF1744"></span>
+              </div>
+              <span class="theme-preview-name">Miku Vampira</span>
+              <span class="theme-preview-desc">Inspirada em Vampire</span>
+              <span class="theme-preview-soon">Em breve</span>
+            </button>
+            <button class="theme-preview-card theme-preview-locked" data-theme="teto" disabled>
+              <div class="theme-preview-colors">
+                <span class="theme-swatch" style="background:#E74C3C"></span>
+                <span class="theme-swatch" style="background:#F39C12"></span>
+                <span class="theme-swatch" style="background:#ECF0F1"></span>
+              </div>
+              <span class="theme-preview-name">Kasane Teto</span>
+              <span class="theme-preview-desc">Estética da Teto</span>
+              <span class="theme-preview-soon">Em breve</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Personalização</h3>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">Raio da borda</span>
+              <span class="setting-desc">Controla o arredondamento dos elementos</span>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="slider-border-radius" class="range-input" min="0" max="24" value="12" data-setting="borderRadius">
+              <span class="slider-value" id="border-radius-value">12px</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">Velocidade da animação</span>
+              <span class="setting-desc">Controla a velocidade das transições</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="select-anim-speed" class="select-input" data-setting="animationSpeed">
+                <option value="slow">Lenta</option>
+                <option value="normal" selected>Normal</option>
+                <option value="fast">Rápida</option>
+                <option value="none">Desligada</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TEMAS ===== -->
+      <section class="settings-section" id="section-temas">
+        <div class="section-header">
+          <h2 class="section-title">Temas</h2>
+          <p class="section-desc">Personalize as cores do tema em detalhes</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Cores do Tema</h3>
+
+          <div class="theme-custom-preview" id="theme-custom-preview">
+            <div class="custom-preview-header">
+              <span class="custom-preview-title">Pré-visualização</span>
+            </div>
+            <div class="custom-preview-body">
+              <div class="preview-card-demo">
+                <div class="preview-demo-bar"></div>
+                <div class="preview-demo-content">
+                  <div class="preview-demo-text long"></div>
+                  <div class="preview-demo-text short"></div>
+                  <div class="preview-demo-btn"></div>
+                </div>
+              </div>
+              <div class="preview-card-demo">
+                <div class="preview-demo-bar secondary"></div>
+                <div class="preview-demo-content">
+                  <div class="preview-demo-text long"></div>
+                  <div class="preview-demo-text medium"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-pickers-grid">
+            <div class="color-picker-item">
+              <label class="color-picker-label" for="color-primary">Cor Primária</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="color-primary" class="color-input" value="#39C5BB" data-custom-color="primary">
+                <span class="color-hex" id="hex-primary">#39C5BB</span>
+              </div>
+            </div>
+            <div class="color-picker-item">
+              <label class="color-picker-label" for="color-secondary">Cor Secundária</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="color-secondary" class="color-input" value="#E83F6F" data-custom-color="secondary">
+                <span class="color-hex" id="hex-secondary">#E83F6F</span>
+              </div>
+            </div>
+            <div class="color-picker-item">
+              <label class="color-picker-label" for="color-accent">Cor de Destaque</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="color-accent" class="color-input" value="#FFFFFF" data-custom-color="accent">
+                <span class="color-hex" id="hex-accent">#FFFFFF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-secondary" id="btn-reset-colors">Restaurar cores do tema</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SITES ===== -->
+      <section class="settings-section" id="section-sites">
+        <div class="section-header">
+          <h2 class="section-title">Sites</h2>
+          <p class="section-desc">Ative ou desative o theming individualmente para cada site</p>
+        </div>
+
+        <div class="settings-group">
+          <div class="sites-toolbar">
+            <button class="btn btn-sm" id="btn-enable-all-sites">Ativar todos</button>
+            <button class="btn btn-sm btn-secondary" id="btn-disable-all-sites">Desativar todos</button>
+          </div>
+          <div class="sites-list" id="sites-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NOVA ABA ===== -->
+      <section class="settings-section" id="section-nova-aba">
+        <div class="section-header">
+          <h2 class="section-title">Nova Aba</h2>
+          <p class="section-desc">Configure os widgets exibidos na página de nova aba</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Widgets</h3>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Relógio</span>
+              <span class="toggle-desc">Exibe o relógio e a data na nova aba</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-clock" class="toggle-input" data-widget="clock" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Barra de pesquisa</span>
+              <span class="toggle-desc">Exibe a barra de pesquisa na nova aba</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-search" class="toggle-input" data-widget="search" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Links rápidos</span>
+              <span class="toggle-desc">Exibe os links rápidos dos sites</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-links" class="toggle-input" data-widget="quickLinks" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Frases Miku</span>
+              <span class="toggle-desc">Exibe frases aleatórias de músicas da Miku</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-phrases" class="toggle-input" data-widget="phrases" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Player de música</span>
+              <span class="toggle-desc">Exibe o player de música na parte inferior</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-music" class="toggle-input" data-widget="music" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Lista de tarefas</span>
+              <span class="toggle-desc">Exibe o widget de tarefas (to-do)</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-todo" class="toggle-input" data-widget="todo" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Notas rápidas</span>
+              <span class="toggle-desc">Exibe o widget de notas</span>
+            </div>
+            <input type="checkbox" id="toggle-widget-notes" class="toggle-input" data-widget="notes" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Mecanismo de Pesquisa</h3>
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">Motor de busca padrão</span>
+              <span class="setting-desc">Motor de busca utilizado na barra de pesquisa</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="select-search-engine" class="select-input" data-setting="searchEngine">
+                <option value="google">Google</option>
+                <option value="bing">Bing</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="yahoo">Yahoo</option>
+                <option value="brave">Brave</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MÚSICA ===== -->
+      <section class="settings-section" id="section-musica">
+        <div class="section-header">
+          <h2 class="section-title">Música</h2>
+          <p class="section-desc">Configure o player de música e sua playlist</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Reprodução</h3>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">Volume padrão</span>
+              <span class="setting-desc">Volume inicial ao abrir a nova aba</span>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="slider-volume" class="range-input" min="0" max="100" value="50" data-setting="defaultVolume">
+              <span class="slider-value" id="volume-value">50%</span>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Reprodução automática</span>
+              <span class="toggle-desc">Inicia a música automaticamente ao abrir a nova aba</span>
+            </div>
+            <input type="checkbox" id="toggle-autoplay" class="toggle-input" data-setting="autoplay">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Playlist</h3>
+
+          <div class="playlist-add-row">
+            <input type="text" id="playlist-url-input" class="text-input" placeholder="URL do áudio (mp3, ogg, wav...)">
+            <input type="text" id="playlist-name-input" class="text-input text-input-sm" placeholder="Nome (opcional)">
+            <button class="btn btn-primary" id="btn-add-track">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Adicionar
+            </button>
+          </div>
+
+          <div class="playlist-list" id="playlist-list">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="playlist-empty" id="playlist-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Nenhuma música na playlist</span>
+            <span class="playlist-empty-sub">Adicione URLs de áudio acima</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== NOTIFICAÇÕES ===== -->
+      <section class="settings-section" id="section-notificacoes">
+        <div class="section-header">
+          <h2 class="section-title">Notificações</h2>
+          <p class="section-desc">Configure as notificações do Mikufy</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Geral</h3>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Notificações habilitadas</span>
+              <span class="toggle-desc">Receba notificações com frases e atualizações</span>
+            </div>
+            <input type="checkbox" id="toggle-notifications" class="toggle-input" data-setting="enableNotifications">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <div class="setting-row" id="notif-frequency-row">
+            <div class="setting-info">
+              <span class="setting-label">Frequência</span>
+              <span class="setting-desc">Intervalo entre notificações</span>
+            </div>
+            <div class="select-wrapper">
+              <select id="select-notif-frequency" class="select-input" data-setting="notificationFrequency">
+                <option value="15">A cada 15 minutos</option>
+                <option value="30" selected>A cada 30 minutos</option>
+                <option value="60">A cada hora</option>
+                <option value="120">A cada 2 horas</option>
+                <option value="360">A cada 6 horas</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Tipos de Notificação</h3>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Frases de músicas</span>
+              <span class="toggle-desc">Receba frases aleatórias de músicas da Miku</span>
+            </div>
+            <input type="checkbox" id="toggle-notif-phrases" class="toggle-input" data-setting="notifPhrases" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Atualizações de tema</span>
+              <span class="toggle-desc">Notificação ao trocar de tema</span>
+            </div>
+            <input type="checkbox" id="toggle-notif-theme" class="toggle-input" data-setting="notifThemeChange" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Dicas e novidades</span>
+              <span class="toggle-desc">Receba dicas de uso e novidades do Mikufy</span>
+            </div>
+            <input type="checkbox" id="toggle-notif-tips" class="toggle-input" data-setting="notifTips" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ===== IDIOMA ===== -->
+      <section class="settings-section" id="section-idioma">
+        <div class="section-header">
+          <h2 class="section-title">Idioma</h2>
+          <p class="section-desc">Escolha o idioma da interface do Mikufy</p>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Idioma da Interface</h3>
+
+          <div class="language-options" id="language-options">
+            <label class="language-option active" data-lang="pt-br">
+              <input type="radio" name="language" value="pt-br" class="language-radio" checked>
+              <div class="language-card">
+                <span class="language-flag">🇧🇷</span>
+                <div class="language-info">
+                  <span class="language-name">Português (Brasil)</span>
+                  <span class="language-native">Português do Brasil</span>
+                </div>
+                <svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </label>
+            <label class="language-option" data-lang="en">
+              <input type="radio" name="language" value="en" class="language-radio">
+              <div class="language-card">
+                <span class="language-flag">🇺🇸</span>
+                <div class="language-info">
+                  <span class="language-name">English</span>
+                  <span class="language-native">English (US)</span>
+                </div>
+                <svg class="language-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOBRE ===== -->
+      <section class="settings-section" id="section-sobre">
+        <div class="section-header">
+          <h2 class="section-title">Sobre</h2>
+          <p class="section-desc">Informações sobre a extensão Mikufy</p>
+        </div>
+
+        <div class="settings-group">
+          <div class="about-card">
+            <div class="about-logo">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/>
+                <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="Rajdhani, sans-serif">M</text>
+              </svg>
+            </div>
+            <h3 class="about-name">Mikufy</h3>
+            <span class="about-version" id="about-version">v0.1.0</span>
+            <p class="about-desc">Transforme seu navegador com temas da Hatsune Miku! Nova aba personalizada, sites tematizados, ícones personalizados e mais.</p>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Links</h3>
+
+          <a class="link-row" id="about-github" href="https://github.com/peuborges/Mikufy-Extension" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            <div class="link-row-info">
+              <span class="link-row-label">GitHub</span>
+              <span class="link-row-sub">Código fonte e Issues</span>
+            </div>
+            <svg class="link-row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="group-title">Licença</h3>
+          <div class="about-license">
+            <p>MIT License - Copyright (c) 2024 Mikufy Team</p>
+            <p class="license-sub">Uma extensão feita com carinho para fãs da Hatsune Miku.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span class="toast-message" id="toast-message"></span>
+  </div>
+
+  <!-- Confirm modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <h3 class="modal-title" id="modal-title">Confirmar</h3>
+      <p class="modal-message" id="modal-message">Tem certeza?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Cancelar</button>
+        <button class="btn btn-danger" id="modal-confirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../utils/browser-polyfill.js"></script>
+  <script src="../themes/base.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

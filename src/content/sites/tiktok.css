@@ -1,0 +1,230 @@
+/* Mikufy - TikTok Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html,
+div#app {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / top bar */
+header,
+div[class*="DivHeaderContainer"],
+div[class*="Topbar"],
+nav[class*="nav"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Search bar */
+input[data-e2e="search-user"],
+input[data-e2e="search-bar"],
+div[class*="search-input-container"] input {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input[data-e2e="search-bar"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Sidebar - Following / For You */
+div[class*="DivSidebarContainer"],
+div[class*="Sidebar"],
+div[class*="sidebar"] {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar navigation links */
+div[class*="SidebarItem"],
+a[class*="item"],
+div[data-e2e="browse-sidebar"] a {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+div[class*="SidebarItem"]:hover,
+a[class*="item"]:hover,
+div[data-e2e="browse-sidebar"] a:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Trending section */
+div[class*="DivTrendingContainer"],
+div[class*="trending"],
+div[class*="explore-item"] {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div[class*="DivTrendingContainer"]:hover,
+div[class*="trending"]:hover,
+div[class*="explore-item"]:hover {
+  border-color: var(--mikufy-border-hover) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow) !important;
+}
+
+/* Video cards */
+div[class*="DivVideoCard"],
+div[class*="video-feed-item"],
+div[data-e2e="recommend-list-item-container"] {
+  transition: transform 0.2s ease;
+}
+
+div[class*="DivVideoCard"]:hover,
+div[data-e2e="recommend-list-item-container"]:hover {
+  transform: scale(1.01);
+}
+
+/* Follow button */
+button[data-e2e="follow-button"],
+div[data-e2e="follow-button"],
+button[class*="FollowButton"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-color: var(--mikufy-primary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button[data-e2e="follow-button"]:hover,
+div[data-e2e="follow-button"]:hover,
+button[class*="FollowButton"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 10px var(--mikufy-shadow-glow) !important;
+}
+
+/* Like / Comment / Share buttons */
+div[data-e2e="like-icon"],
+div[data-e2e="comment-icon"],
+div[data-e2e="share-icon"],
+div[class*="DivActionItem"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition), transform var(--mikufy-transition);
+}
+
+div[data-e2e="like-icon"]:hover,
+div[class*="DivActionItem"]:hover {
+  color: var(--mikufy-primary) !important;
+  transform: scale(1.1);
+}
+
+/* Liked state */
+div[data-e2e="like-icon"][class*="active"],
+div[class*="liked"] {
+  color: var(--mikufy-primary) !important;
+  filter: drop-shadow(0 0 6px var(--mikufy-shadow-glow));
+}
+
+/* Profile avatar */
+div[class*="DivAuthorAvatar"],
+img[data-e2e="user-avatar"] {
+  border: 2px solid var(--mikufy-primary) !important;
+  border-radius: 50% !important;
+}
+
+/* Tabs - For You / Following */
+div[class*="DivTabContainer"],
+div[class*="tab-item"],
+button[class*="TabItem"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+div[class*="tab-item"]:hover,
+button[class*="TabItem"]:hover {
+  color: var(--mikufy-text) !important;
+}
+
+div[class*="tab-item"][class*="active"],
+button[class*="TabItem"][class*="active"],
+div[class*="DivTabContainer"] span[class*="active"] {
+  color: var(--mikufy-text) !important;
+  font-weight: 700;
+}
+
+div[class*="DivTabContainer"] span[class*="active"]::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background-color: var(--mikufy-primary) !important;
+  border-radius: 2px;
+}
+
+/* Comment section */
+div[class*="DivCommentContainer"],
+div[data-e2e="comment-level-1"] {
+  border-top: 1px solid var(--mikufy-border) !important;
+}
+
+div[data-e2e="comment"] {
+  color: var(--mikufy-text) !important;
+}
+
+div[data-e2e="comment"] a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Comment input */
+div[class*="DivCommentInputContainer"],
+input[data-e2e="comment-input"] {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* User cards in sidebar */
+div[class*="UserCard"],
+div[data-e2e="user-card"] {
+  background-color: var(--mikufy-card-bg) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Verified badge */
+span[class*="verified"] svg,
+svg[data-e2e="verified"] {
+  filter: drop-shadow(0 0 3px var(--mikufy-primary));
+}
+
+/* Music tag */
+a[data-e2e="music-info"],
+div[class*="music-title"] {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+a[data-e2e="music-info"]:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

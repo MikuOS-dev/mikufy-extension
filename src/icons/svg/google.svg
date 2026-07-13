@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#39C5BB"/>
+      <stop offset="100%" stop-color="#2A9D8F"/>
+    </linearGradient>
+    <linearGradient id="gTail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39C5BB"/>
+      <stop offset="50%" stop-color="#E83F6F"/>
+      <stop offset="100%" stop-color="#39C5BB"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="url(#gBg)"/>
+  <!-- Left twin tail -->
+  <path d="M7 6 Q3 10 4 16 Q5 22 8 26 Q6 24 5 20 Q3 14 6 8 Z" fill="url(#gTail)" opacity="0.9"/>
+  <path d="M6 7 Q2 12 4 18 Q5 23 9 27" fill="none" stroke="#2A9D8F" stroke-width="0.5"/>
+  <!-- Right twin tail -->
+  <path d="M25 6 Q29 10 28 16 Q27 22 24 26 Q26 24 27 20 Q29 14 26 8 Z" fill="url(#gTail)" opacity="0.9"/>
+  <path d="M26 7 Q30 12 28 18 Q27 23 23 27" fill="none" stroke="#2A9D8F" stroke-width="0.5"/>
+  <!-- Google G letter -->
+  <text x="16" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#FFFFFF">G</text>
+  <!-- Hair clips -->
+  <rect x="10" y="4" width="3" height="1.5" rx="0.5" fill="#E83F6F"/>
+  <rect x="19" y="4" width="3" height="1.5" rx="0.5" fill="#E83F6F"/>
+  <!-- Sparkle -->
+  <circle cx="14" cy="8" r="0.7" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="18" cy="7" r="0.5" fill="#FFFFFF" opacity="0.6"/>
+</svg>

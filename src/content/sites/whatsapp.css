@@ -1,0 +1,248 @@
+/* Mikufy - WhatsApp Web Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html,
+div#app {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header bar */
+header,
+div[data-testid="chatlist-header"],
+div[class*="header"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Search bar */
+div[data-testid="chat-list-search"],
+div[class*="inner"] > div[contenteditable="true"],
+input[data-testid="chat-list-search"],
+input[type="search"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+div[data-testid="chat-list-search"]:focus-within,
+input[data-testid="chat-list-search"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Chat list sidebar */
+div[data-testid="chat-list"],
+div[class*="chatlist"] {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Chat list items */
+div[data-testid="cell-frame-container"],
+div[role="listitem"],
+div[class*="chat-list-item"] {
+  border-bottom: 1px solid var(--mikufy-border) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-testid="cell-frame-container"]:hover,
+div[role="listitem"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Active / selected chat */
+div[data-testid="cell-frame-container"][aria-selected="true"],
+div[data-testid="cell-frame-container"][data-active="true"],
+div[role="listitem"][aria-selected="true"] {
+  background-color: var(--mikufy-surface-hover) !important;
+  border-left: 3px solid var(--mikufy-primary) !important;
+}
+
+/* Chat name in list */
+span[data-testid="cell-frame-title"],
+div[data-testid="cell-frame-title"] span {
+  color: var(--mikufy-text) !important;
+  font-weight: 600;
+}
+
+/* Chat preview text */
+span[data-testid="last-msg-status"],
+div[data-testid="last-msg-status"],
+span[data-testid="cell-frame-primary-detail"] {
+  color: var(--mikufy-text-muted) !important;
+}
+
+/* Unread badge */
+div[data-testid="icon-unread-count"],
+span[data-testid="icon-unread-count"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: 50% !important;
+  font-size: 0.7rem;
+  min-width: 20px;
+  height: 20px;
+}
+
+/* Chat header (right panel) */
+div[data-testid="chat-header"],
+header[data-testid="chat-header"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Message bubbles - outgoing */
+div[data-testid="msg-container"] div.message-in,
+div.message-in,
+div[data-testid="bubble"][data-is-user="true"],
+div[class*="message"][class*="outgoing"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Message bubbles - incoming */
+div[data-testid="msg-container"] div.message-out,
+div.message-out,
+div[data-testid="bubble"][data-is-user="false"],
+div[class*="message"][class*="incoming"] {
+  background-color: var(--mikufy-surface) !important;
+  color: var(--mikufy-text) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Message group tail */
+div.message-in.tail::before {
+  border-right-color: var(--mikufy-primary) !important;
+}
+
+div.message-out.tail::before {
+  border-left-color: var(--mikufy-surface) !important;
+}
+
+/* Input area */
+div[data-testid="compose-box"],
+footer[data-testid="compose-box"],
+div[class*="footer"] {
+  background-color: var(--mikufy-surface) !important;
+  border-top: 1px solid var(--mikufy-border) !important;
+}
+
+/* Message input */
+div[data-testid="conversation-compose-box-input"],
+div[contenteditable="true"][data-tab="10"],
+div[role="textbox"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+div[data-testid="conversation-compose-box-input"]:focus-within {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Send button */
+div[data-testid="send"],
+button[data-testid="send"],
+span[data-testid="send"] {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition), transform var(--mikufy-transition);
+}
+
+div[data-testid="send"]:hover,
+button[data-testid="send"]:hover {
+  color: var(--mikufy-secondary) !important;
+  transform: scale(1.1);
+}
+
+/* Attachment / emoji buttons */
+div[data-testid="plus"],
+div[data-testid="smiley"],
+button[data-testid="plus"],
+button[data-testid="smiley"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+div[data-testid="plus"]:hover,
+div[data-testid="smiley"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Chat background pattern */
+div[data-testid="msg-container"] {
+  background-color: var(--mikufy-background) !important;
+}
+
+/* Read receipts / checkmarks */
+span[data-testid="msg-dblcheck"],
+span[data-testid="msg-check"],
+svg[data-testid="msg-dblcheck"],
+svg[data-testid="msg-check"] {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Typing indicator */
+div[data-testid="typing-indicator"],
+span[data-testid="typing-indicator"] {
+  color: var(--mikufy-text-secondary) !important;
+}
+
+/* Online status */
+span[data-testid="presence"] {
+  background-color: var(--mikufy-primary) !important;
+}
+
+/* Links in messages */
+a[href] {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+a[href]:hover {
+  color: var(--mikufy-secondary) !important;
+  text-decoration: underline;
+}
+
+/* Context menu */
+div[data-testid="context-menu"],
+div[role="menu"] {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  box-shadow: 0 4px 16px var(--mikufy-shadow) !important;
+}
+
+div[data-testid="context-menu"] div[role="menuitem"],
+div[role="menu"] div[role="menuitem"] {
+  color: var(--mikufy-text) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-testid="context-menu"] div[role="menuitem"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

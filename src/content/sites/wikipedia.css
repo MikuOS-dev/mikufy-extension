@@ -1,0 +1,273 @@
+/* Mikufy - Wikipedia Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / top bar */
+div#mw-head,
+header.mw-header,
+nav#p-cactions {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Search bar */
+input#searchInput,
+input[name="search"],
+input#search {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input#searchInput:focus,
+input[name="search"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Search button */
+input[type="submit"],
+.oo-ui-inputWidget-input.oo-ui-buttonElement-button {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+input[type="submit"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Left sidebar */
+div#mw-panel,
+nav#mw-panel,
+div.mw-portlet {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar headings */
+div.mw-portlet-heading,
+h3.mw-portlet-heading {
+  color: var(--mikufy-text) !important;
+  border-bottom-color: var(--mikufy-border) !important;
+}
+
+/* Sidebar links */
+div.mw-portlet-body a,
+nav#mw-panel a {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition), background-color var(--mikufy-transition);
+  border-radius: var(--mikufy-radius) !important;
+}
+
+div.mw-portlet-body a:hover,
+nav#mw-panel a:hover {
+  color: var(--mikufy-primary) !important;
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Content links */
+a {
+  color: var(--mikufy-primary) !important;
+  text-decoration: none;
+  transition: color var(--mikufy-transition);
+}
+
+a:hover {
+  color: var(--mikufy-secondary) !important;
+  text-decoration: underline;
+}
+
+/* Article headings */
+h1#firstHeading,
+h1.mw-first-heading,
+h2 .mw-headline,
+h3 .mw-headline,
+h1,
+h2,
+h3 {
+  color: var(--mikufy-text) !important;
+  border-bottom-color: var(--mikufy-border) !important;
+}
+
+/* Infobox */
+table.infobox,
+div.infobox,
+table.wikitable {
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  background-color: var(--mikufy-card-bg) !important;
+}
+
+table.infobox th,
+div.infobox th,
+table.infobox caption,
+div.infobox caption {
+  background-color: var(--mikufy-surface) !important;
+  color: var(--mikufy-text) !important;
+  border-bottom-color: var(--mikufy-border) !important;
+}
+
+table.infobox td,
+div.infobox td {
+  border-color: var(--mikufy-border) !important;
+}
+
+/* Wikitable */
+table.wikitable {
+  border-collapse: separate;
+}
+
+table.wikitable th {
+  background-color: var(--mikufy-surface) !important;
+  color: var(--mikufy-text) !important;
+}
+
+table.wikitable td {
+  border-color: var(--mikufy-border) !important;
+}
+
+table.wikitable tr:hover td {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Content area */
+div#mw-content-text,
+div.mw-parser-output {
+  background-color: var(--mikufy-background) !important;
+}
+
+/* Table of contents */
+div#toc,
+div.toc,
+ul#toc {
+  background-color: var(--mikufy-card-bg) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+div#toc h2,
+div.toc h2,
+ul#toc h2 {
+  background-color: var(--mikufy-surface) !important;
+  color: var(--mikufy-text) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+div#toc a,
+div.toc a,
+ul#toc a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Tabs (article, talk, read, edit, view) */
+nav#p-cactions ul li a,
+ul#p-cactions li a {
+  color: var(--mikufy-text-secondary) !important;
+  border-bottom: 2px solid transparent !important;
+  transition: color var(--mikufy-transition), border-color var(--mikufy-transition);
+}
+
+nav#p-cactions ul li a:hover,
+ul#p-cactions li a:hover {
+  color: var(--mikufy-primary) !important;
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+nav#p-cactions ul li.selected a,
+ul#p-cactions li.selected a,
+nav#p-cactions ul li.new a {
+  color: var(--mikufy-primary) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Edit notice / banner */
+div.mbox,
+div.ambox,
+div[role="alert"] {
+  border-left: 4px solid var(--mikufy-primary) !important;
+  background-color: var(--mikufy-card-bg) !important;
+}
+
+/* References */
+ol.references,
+div.reflist {
+  font-size: 0.85em;
+  color: var(--mikufy-text-secondary) !important;
+}
+
+/* Footer */
+div#footer,
+footer#footer-info {
+  border-top-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text-muted) !important;
+}
+
+div#footer a,
+footer a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Category tags */
+div#catlinks,
+div.mw-normal-catlinks {
+  background-color: var(--mikufy-card-bg) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+div#catlinks a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Hatnotes and disambiguation */
+div.hatnote,
+div.dablink {
+  color: var(--mikufy-text-secondary) !important;
+  font-style: italic;
+  border-left: 3px solid var(--mikufy-border) !important;
+  padding-left: 12px;
+}
+
+/* Blockquote */
+blockquote {
+  border-left: 3px solid var(--mikufy-primary) !important;
+  padding-left: 16px;
+  color: var(--mikufy-text-secondary) !important;
+}
+
+/* External links */
+a.external {
+  color: var(--mikufy-primary) !important;
+}
+
+a.external::after {
+  color: var(--mikufy-text-muted) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

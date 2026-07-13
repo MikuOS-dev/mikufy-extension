@@ -1,0 +1,24 @@
+{
+  "name": "mikufy-extension",
+  "version": "0.1.0",
+  "description": "Hatsune Miku themed browser extension for Firefox/Zen",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/ tests/",
+    "build": "echo 'Build step placeholder'"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^30.4.1"
+  },
+  "keywords": [
+    "miku",
+    "hatsune-miku",
+    "browser-extension",
+    "firefox",
+    "theme"
+  ],
+  "license": "MIT"
+}

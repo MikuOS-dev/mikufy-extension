@@ -1,0 +1,312 @@
+/* Mikufy - ChatGPT Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html,
+div#__next {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Sidebar - conversation list */
+nav[aria-label="Chat history"],
+div[data-testid="history"],
+aside {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar items / conversation links */
+a[href*="/c/"],
+div[data-testid="conversation-turn"],
+button[data-testid="conversation-turn"],
+a[class*="flex"] {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+a[href*="/c/"]:hover,
+div[data-testid="conversation-turn"]:hover,
+button[data-testid="conversation-turn"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Active conversation */
+a[href*="/c/"][aria-current="page"],
+button[data-testid="conversation-turn"][aria-current="page"],
+a[class*="flex"][aria-current="true"] {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-text) !important;
+  border-left: 3px solid var(--mikufy-primary) !important;
+}
+
+/* New chat button */
+button[data-testid="create-chat-button"],
+a[href="/"],
+button[class*="new-chat"] {
+  background-color: transparent !important;
+  border: 1px solid var(--mikufy-border) !important;
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+button[data-testid="create-chat-button"]:hover,
+a[href="/"]:hover {
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Main chat area */
+main,
+div[id="prompt-textarea"],
+main > div > div {
+  background-color: var(--mikufy-background) !important;
+}
+
+/* Message containers */
+article,
+div[data-message-author-role="user"],
+div[data-message-author-role="assistant"],
+div[class*="message"] {
+  border-bottom: 1px solid var(--mikufy-border) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-message-author-role="user"] {
+  background-color: transparent !important;
+}
+
+div[data-message-author-role="assistant"] {
+  background-color: var(--mikufy-surface) !important;
+}
+
+/* Code blocks */
+pre,
+code,
+div[class*="code-block"],
+div.hljs {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Code header / copy button */
+div[class*="code-block-header"],
+div[class*="code-header"],
+button[aria-label="Copy code"],
+button[class*="copy"] {
+  background-color: var(--mikufy-surface-hover) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) var(--mikufy-radius) 0 0 !important;
+  color: var(--mikufy-text-secondary) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+button[aria-label="Copy code"]:hover,
+button[class*="copy"]:hover {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Input area */
+div#prompt-textarea,
+div[class*="input-area"],
+form {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+div#prompt-textarea:focus-within,
+form:focus-within {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Prompt textarea */
+div#prompt-textarea,
+textarea,
+div[contenteditable="true"][role="textbox"] {
+  color: var(--mikufy-text) !important;
+  background-color: transparent !important;
+}
+
+/* Send button */
+button[data-testid="send-button"],
+button[aria-label="Send prompt"],
+button[class*="send"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: 50% !important;
+  transition: background-color var(--mikufy-transition), transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button[data-testid="send-button"]:hover,
+button[aria-label="Send prompt"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 2px 12px var(--mikufy-shadow-glow) !important;
+}
+
+/* Voice input button */
+button[aria-label="Dictate button"],
+button[data-testid="voice-input-button"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+button[aria-label="Dictate button"]:hover,
+button[data-testid="voice-input-button"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Stop generating button */
+button[data-testid="stop-button"],
+button[aria-label="Stop streaming"] {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), background-color var(--mikufy-transition);
+}
+
+button[data-testid="stop-button"]:hover,
+button[aria-label="Stop streaming"]:hover {
+  border-color: var(--mikufy-primary) !important;
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Action buttons (copy, regenerate, thumbs up/down) */
+button[aria-label="Copy"],
+button[aria-label="Regenerate"],
+button[data-testid="thumbs-up"],
+button[data-testid="thumbs-down"],
+div[class*="action-buttons"] button {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+button[aria-label="Copy"]:hover,
+button[aria-label="Regenerate"]:hover,
+button[data-testid="thumbs-up"]:hover,
+button[data-testid="thumbs-down"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Thumbs up/down active */
+button[data-testid="thumbs-up"][aria-pressed="true"],
+button[data-testid="thumbs-down"][aria-pressed="true"] {
+  color: var(--mikufy-primary) !important;
+  filter: drop-shadow(0 0 4px var(--mikufy-shadow-glow));
+}
+
+/* Links in chat */
+a {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+a:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Citation / reference */
+a[href*="cite"],
+span[data-testid*="citation"] {
+  color: var(--mikufy-primary) !important;
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* GPT-4 / model selector */
+button[data-testid="model-switcher"],
+button[aria-label*="model"],
+div[class*="model-selector"] {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+button[data-testid="model-switcher"]:hover {
+  border-color: var(--mikufy-primary) !important;
+}
+
+/* Top header bar */
+header,
+div[class*="sticky"],
+div[data-testid="header"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* User menu */
+button[aria-label="User menu"],
+button[data-testid="profile-button"] {
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+button[aria-label="User menu"]:hover,
+button[data-testid="profile-button"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Settings / dropdown menus */
+div[role="menu"],
+div[class*="dropdown"],
+div[class*="popover"] {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  box-shadow: 0 4px 16px var(--mikufy-shadow) !important;
+}
+
+div[role="menuitem"]:hover,
+div[class*="dropdown"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Streaming indicator */
+div[class*="streaming"],
+span[class*="cursor-blink"] {
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Empty state / welcome */
+h1,
+div[class*="empty"],
+div[class*="welcome"] {
+  color: var(--mikufy-text) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mikufy-text-muted) !important;
+}

@@ -1,0 +1,229 @@
+/* Mikufy - Instagram Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body background */
+body,
+html {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Top header */
+header,
+section[role="banner"],
+nav[role="navigation"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Logo filter */
+header svg,
+nav[role="navigation"] svg {
+  opacity: 0.9;
+}
+
+/* Search bar */
+input[aria-label="Search input"],
+input[placeholder="Search"],
+input[type="search"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  color: var(--mikufy-text) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input[aria-label="Search input"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Story tray */
+div[role="list"],
+div.stories {
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Story ring - primary color for unviewed */
+div[role="button"][tabindex="0"] img[alt*="profile picture"],
+span._aarf span[role="link"] {
+  border: 3px solid var(--mikufy-primary) !important;
+  border-radius: 50% !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div[role="button"][tabindex="0"]:hover span._aarf span[role="link"] {
+  box-shadow: 0 0 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Post container */
+article,
+div[role="presentation"],
+section[role="presentation"][aria-labelledby] {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  margin-bottom: 16px !important;
+  background-color: var(--mikufy-surface) !important;
+  transition: box-shadow var(--mikufy-transition);
+}
+
+article:hover {
+  box-shadow: 0 2px 12px var(--mikufy-shadow) !important;
+}
+
+/* Post header */
+article header,
+article header[role="button"] {
+  background-color: transparent !important;
+  border-bottom-color: var(--mikufy-border) !important;
+}
+
+/* Like / Comment / Share / Save buttons */
+button[type="button"],
+section span[role="button"],
+svg[aria-label="Like"],
+svg[aria-label="Comment"],
+svg[aria-label="Share Post"],
+svg[aria-label="Save"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition), transform var(--mikufy-transition);
+}
+
+button[type="button"]:hover,
+svg[aria-label="Like"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Liked heart */
+svg[aria-label="Unlike"],
+svg[aria-label="Liked"] {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Post actions bar */
+div[role="group"],
+section[role="group"] {
+  padding: 8px 12px !important;
+  border-top: 1px solid var(--mikufy-border) !important;
+}
+
+/* Follow button */
+button[type="button"]:not([aria-label="Like"]):not([aria-label="Comment"]),
+span._acan,
+button._acap {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button[type="button"]:not([aria-label="Like"]):not([aria-label="Comment"]):hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Hashtags and mentions */
+a[href] {
+  color: var(--mikufy-primary) !important;
+  font-weight: 600;
+}
+
+a[href]:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Profile page - stats */
+div[role="presentation"] header section,
+div[role="main"] > div > div > div > div > div > header {
+  color: var(--mikufy-text) !important;
+}
+
+/* Grid / Reels tabs */
+div[role="tablist"],
+div[role="tab"],
+a[role="tab"] {
+  color: var(--mikufy-text-secondary) !important;
+  border-bottom-color: transparent !important;
+  transition: color var(--mikufy-transition), border-color var(--mikufy-transition);
+}
+
+div[role="tab"]:hover,
+a[role="tab"]:hover {
+  color: var(--mikufy-text) !important;
+}
+
+div[role="tab"][aria-selected="true"],
+a[role="tab"][aria-selected="true"] {
+  color: var(--mikufy-text) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Comment input */
+form,
+div[role="textbox"],
+textarea,
+input[aria-label="Add a comment…"],
+input[placeholder*="comment"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+textarea:focus,
+input[aria-label="Add a comment…"]:focus {
+  border-color: var(--mikufy-primary) !important;
+}
+
+/* Verified badge glow */
+svg[aria-label="Verified"] path,
+span[aria-label="Verified"] {
+  filter: drop-shadow(0 0 3px var(--mikufy-primary));
+}
+
+/* Explore grid */
+div[role="tabpanel"],
+div[role="list"][aria-label="Stories"] {
+  gap: 4px !important;
+}
+
+/* Sidebar suggestions */
+div[role="complementary"] {
+  background-color: transparent !important;
+}
+
+div[role="complementary"] header h2,
+div[role="complementary"] a {
+  color: var(--mikufy-text-secondary) !important;
+}
+
+div[role="complementary"] a:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* DM / Messenger icon */
+a[href="/direct/inbox/"] svg,
+svg[aria-label="Messenger"] {
+  transition: color var(--mikufy-transition);
+}
+
+a[href="/direct/inbox/"]:hover svg,
+svg[aria-label="Messenger"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

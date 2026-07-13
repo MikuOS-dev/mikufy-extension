@@ -1,0 +1,243 @@
+/* Mikufy - Twitch Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html,
+div#root {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / top nav */
+div.top-nav,
+header[data-a-target="top-nav"],
+div[data-a-target="top-nav-container"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Navigation links */
+nav a,
+a[data-a-target="top-nav"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+nav a:hover,
+a[data-a-target="top-nav"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Search bar */
+input[data-a-target="search-input"],
+input[aria-label="Search"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input[data-a-target="search-input"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Live indicator - primary color */
+span[data-a-target="live-badge"],
+span.live-badge,
+div[data-a-target="live-badge"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  filter: drop-shadow(0 0 4px var(--mikufy-shadow-glow));
+}
+
+/* Sidebar - channels list */
+div[data-a-target="browse-side-nav"],
+div[data-a-target="top-nav"] + div,
+aside[class*="side-nav"],
+div[data-a-target="channel-browser"],
+div[data-a-target="browse-side-nav-category-item"] {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar channel items */
+a[data-a-target="browse-side-nav-category-item"],
+a[data-a-target="top-nav-game-link"],
+div[data-a-target="browse-side-nav-category-item"] a {
+  color: var(--mikufy-text-secondary) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+a[data-a-target="browse-side-nav-category-item"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Category cards */
+div[data-a-target="category-card-card"],
+div[data-a-target="top-card"],
+div[data-a-target="card-0"],
+div[data-a-target="card-1"],
+div[data-a-target="card-2"] {
+  border-radius: var(--mikufy-radius) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[data-a-target="category-card-card"]:hover,
+div[data-a-target="card-0"]:hover,
+div[data-a-target="card-1"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--mikufy-shadow) !important;
+}
+
+/* Player controls */
+div[data-a-target="player-overlay-click-handler"],
+div[data-a-target="player-controls"] {
+  transition: opacity 0.2s ease;
+}
+
+/* Live indicator dot */
+span[data-a-target="live-badge"]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--mikufy-primary) !important;
+  border-radius: 50%;
+  margin-right: 4px;
+  animation: mikufy-pulse 2s infinite;
+}
+
+@keyframes mikufy-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--mikufy-shadow-glow); }
+  50% { opacity: 0.7; box-shadow: 0 0 8px 2px var(--mikufy-shadow-glow); }
+}
+
+/* Chat sidebar */
+div[data-a-target="chat-container"],
+div.chat-room {
+  background-color: var(--mikufy-surface) !important;
+  border-left: 1px solid var(--mikufy-border) !important;
+}
+
+/* Chat messages */
+div[data-a-target="chat-line-message"],
+div.chat-line__message {
+  color: var(--mikufy-text) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-a-target="chat-line-message"]:hover,
+div.chat-line__message:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Chat input */
+textarea[data-a-target="chat-input"],
+div[data-a-target="chat-input"] textarea,
+input[data-a-target="chat-input"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+textarea[data-a-target="chat-input"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Chat buttons (emotes, bits) */
+button[data-a-target="chat-input-buttons-container"],
+button[aria-label="Upload Photo"],
+button[data-a-target="emote-picker-button"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+button[data-a-target="chat-input-buttons-container"]:hover,
+button[data-a-target="emote-picker-button"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Stream title / metadata */
+h1[data-a-target="stream-title"],
+a[data-a-target="stream-game-link"],
+h2[data-a-target="stream-game-link"] {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+h1[data-a-target="stream-title"]:hover,
+a[data-a-target="stream-game-link"]:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Follow / Subscribe buttons */
+button[data-a-target="follow-button"],
+button[data-a-target="subscribe-button"],
+div[data-a-target="top-follow"] button {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-color: var(--mikufy-primary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button[data-a-target="follow-button"]:hover,
+button[data-a-target="subscribe-button"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 10px var(--mikufy-shadow-glow) !important;
+}
+
+/* Channel tabs */
+div[data-a-target="channel-live-tab"],
+div[data-a-target="channel-home-tab"],
+div[data-a-target="channel-about-tab"],
+div[data-a-target="channel-videos-tab"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+div[data-a-target="channel-live-tab"]:hover,
+div[data-a-target="channel-home-tab"]:hover {
+  color: var(--mikufy-text) !important;
+}
+
+div[data-a-target="channel-live-tab"][aria-selected="true"],
+div[data-a-target="channel-home-tab"][aria-selected="true"] {
+  color: var(--mikufy-text) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Viewer count */
+span[data-a-target="top-viewer-count-icon"],
+div[data-a-target="top-viewer-count"] {
+  color: var(--mikufy-text-muted) !important;
+}
+
+/* Bits cheer effect */
+span[data-a-target="chat-message-attachment-bits"] {
+  filter: drop-shadow(0 0 4px var(--mikufy-primary));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

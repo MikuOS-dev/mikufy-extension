@@ -1,0 +1,202 @@
+/* Mikufy - Discord Web Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Main background */
+body,
+html,
+#app-mount {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Server list sidebar */
+nav[aria-label="Servers"],
+div[class*="guilds"],
+div[class*="sidebar"][aria-label*="server"] {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Channel sidebar */
+header[class*="sidebar"],
+div[class*="channels"],
+div[class*="channelList"] {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Channel items */
+a[href][class*="channel"],
+div[class*="channel"][role="link"],
+li[class*="item"][data-list-id="channels"] {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+a[href][class*="channel"]:hover,
+div[class*="channel"][role="link"]:hover,
+li[class*="item"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Active channel */
+a[href][class*="channel"][aria-selected="true"],
+a[href][class*="selected"],
+div[class*="channel"][aria-current="true"] {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Channel category headers */
+div[class*="category"],
+h3[class*="header"][role="button"] {
+  color: var(--mikufy-text-muted) !important;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Message area */
+main[class*="chatContent"],
+div[class*="messages"],
+div[class*="scrollerInner"] {
+  background-color: var(--mikufy-background) !important;
+}
+
+/* Messages */
+div[class*="message"][role="row"],
+div[class*="messageContent"] {
+  color: var(--mikufy-text) !important;
+}
+
+div[class*="message"][role="row"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* User avatars in messages */
+img[class*="avatar"] {
+  border-radius: 50% !important;
+}
+
+/* Message input area */
+div[class*="channelTextArea"],
+div[class*="textArea"][role="textbox"],
+div[class*="toolbar"],
+form[class*="message"] {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+div[class*="channelTextArea"]:focus-within,
+div[class*="textArea"][role="textbox"]:focus-within {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* User panel at bottom */
+div[class*="panel"][class*="account"],
+div[class*="userArea"],
+div[class*="statusBar"],
+footer[class*="panels"] {
+  background-color: var(--mikufy-surface) !important;
+  border-top: 1px solid var(--mikufy-border) !important;
+}
+
+/* Server name header */
+header[class*="title"],
+div[class*="guildHeader"],
+h2[class*="title"] {
+  color: var(--mikufy-text) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Roles / badges */
+span[class*="role"],
+span[class*="badge"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Online status indicator */
+span[class*="status"][class*="online"],
+span[class*="indicator"][class*="green"] {
+  background-color: var(--mikufy-primary) !important;
+}
+
+/* Tooltip */
+div[class*="tooltip"],
+div[role="tooltip"] {
+  background-color: var(--mikufy-surface) !important;
+  color: var(--mikufy-text) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  box-shadow: 0 4px 12px var(--mikufy-shadow) !important;
+}
+
+/* Mention highlight */
+span[class*="mention"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: 4px !important;
+}
+
+/* Thread sidebar */
+div[class*="threadSidebarOpen"],
+div[class*="container"][class*="thread"] {
+  border-left: 1px solid var(--mikufy-border) !important;
+}
+
+/* Members list */
+div[class*="member"],
+div[class*="memberListItem"] {
+  transition: background-color var(--mikufy-transition);
+}
+
+div[class*="member"]:hover,
+div[class*="memberListItem"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Link colors in messages */
+a[class*="anchor"],
+a[class*="link"] {
+  color: var(--mikufy-primary) !important;
+}
+
+a[class*="anchor"]:hover,
+a[class*="link"]:hover {
+  color: var(--mikufy-secondary) !important;
+  text-decoration: underline;
+}
+
+/* Emoji picker / popout */
+div[class*="emojiPicker"],
+div[class*="popout"] {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mikufy-text-muted) !important;
+}

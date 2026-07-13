@@ -1,0 +1,183 @@
+/* Mikufy - YouTube Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Header */
+#header,
+ytd-masthead,
+div#container.ytd-masthead {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Search bar */
+div#search-container input#search,
+div#search input#search,
+input#search {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  color: var(--mikufy-text) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input#search:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px rgba(var(--mikufy-primary), 0.2) !important;
+}
+
+/* Search button */
+button#search-icon-legacy {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: 0 var(--mikufy-radius) var(--mikufy-radius) 0 !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+button#search-icon-legacy:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Sidebar */
+div#guide,
+ytd-guide-renderer,
+tp-yt-paper-listbox {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar links */
+a.ytd-guide-entry-renderer,
+ytd-guide-entry-renderer a {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+a.ytd-guide-entry-renderer:hover,
+ytd-guide-entry-renderer a:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Video cards */
+ytd-rich-item-renderer,
+ytd-video-renderer,
+ytd-grid-video-renderer {
+  border-radius: var(--mikufy-radius) !important;
+  transition: box-shadow var(--mikufy-transition);
+}
+
+ytd-rich-item-renderer:hover,
+ytd-video-renderer:hover,
+ytd-grid-video-renderer:hover {
+  box-shadow: 0 2px 12px var(--mikufy-shadow) !important;
+}
+
+/* Video thumbnails */
+ytd-thumbnail img,
+ytd-rich-grid-media #thumbnail img {
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Subscribe button */
+button#subscribe-button,
+ytd-subscribe-button-renderer tp-yt-paper-button,
+.yt-spec-button-shape-next--filled {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button#subscribe-button:hover,
+.yt-spec-button-shape-next--filled:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Like / Dislike buttons */
+ytd-toggle-button-renderer #button,
+.segmented-like-dislike-button-renderer {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+ytd-toggle-button-renderer #button:hover,
+.segmented-like-dislike-button-renderer:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Channel page tabs */
+tp-yt-paper-tab,
+.yt-tab-shape-wiz--tab {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+tp-yt-paper-tab.iron-selected,
+.yt-tab-shape-wiz--tab[aria-selected="true"] {
+  color: var(--mikufy-primary) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Chat sidebar */
+ytd-live-chat-frame,
+ytd-engagement-panel-section-list-renderer {
+  border-left: 1px solid var(--mikufy-border) !important;
+}
+
+/* Comments section */
+ytd-comments#comments {
+  border-top-color: var(--mikufy-border) !important;
+}
+
+/* Progress bar */
+.ytp-progress-bar-container,
+.ytp-play-progress {
+  background-color: var(--mikufy-primary) !important;
+}
+
+/* Tooltip glow */
+.ytp-tooltip {
+  background-color: var(--mikufy-surface) !important;
+  color: var(--mikufy-text) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Verified badges and metadata */
+ytd-video-meta-block #metadata-line,
+ytd-video-meta-block #metadata {
+  color: var(--mikufy-text-muted) !important;
+}
+
+/* Chips bar */
+ytd-feed-filter-chip-bar-renderer {
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+yt-chip-cloud-chip-renderer {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: 20px !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+yt-chip-cloud-chip-renderer:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+yt-chip-cloud-chip-renderer[aria-selected="true"] {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Logo subtle hue shift */
+svg.yt-icon,
+#guide-icon,
+tp-yt-paper-icon-item svg {
+  opacity: 0.9;
+}

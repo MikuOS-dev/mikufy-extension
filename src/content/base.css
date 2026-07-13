@@ -1,0 +1,50 @@
+/* Mikufy Base CSS - Applied to all sites */
+/* Theme variables are injected dynamically by injector.js */
+
+:root {
+  --mikufy-primary: #39C5BB;
+  --mikufy-secondary: #E83F6F;
+  --mikufy-accent: #FFFFFF;
+  --mikufy-background: #0A1628;
+  --mikufy-surface: rgba(57, 197, 187, 0.08);
+  --mikufy-surface-hover: rgba(57, 197, 187, 0.15);
+  --mikufy-text: #FFFFFF;
+  --mikufy-text-secondary: rgba(255, 255, 255, 0.7);
+  --mikufy-text-muted: rgba(255, 255, 255, 0.4);
+  --mikufy-border: rgba(57, 197, 187, 0.2);
+  --mikufy-border-hover: rgba(57, 197, 187, 0.4);
+  --mikufy-shadow: rgba(57, 197, 187, 0.3);
+  --mikufy-shadow-glow: 0 0 20px rgba(57, 197, 187, 0.3);
+  --mikufy-card-bg: rgba(10, 22, 40, 0.8);
+  --mikufy-radius: 12px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mikufy-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mikufy-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mikufy-secondary);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--mikufy-primary);
+  color: var(--mikufy-background);
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--mikufy-primary);
+  outline-offset: 2px;
+}

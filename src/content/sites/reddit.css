@@ -1,0 +1,235 @@
+/* Mikufy - Reddit Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html,
+#2x-container {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / top bar */
+header,
+shreddit-header-faceplate,
+div[data-testid="front-page-header"],
+nav[aria-label="Primary"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Search input */
+input[type="search"],
+input[placeholder*="Search"],
+faceplate-search-input input,
+shreddit-composer-root textarea {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input[type="search"]:focus,
+faceplate-search-input input:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Post cards */
+shreddit-post,
+article.post,
+div[data-testid="post-container"],
+.faceplate-post {
+  background-color: var(--mikufy-card-bg) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+shreddit-post:hover,
+article.post:hover,
+div[data-testid="post-container"]:hover {
+  border-color: var(--mikufy-border-hover) !important;
+  box-shadow: 0 2px 12px var(--mikufy-shadow) !important;
+}
+
+/* Upvote / Downvote buttons */
+button[aria-label="upvote"],
+button[aria-label="downvote"],
+faceplate-number,
+div[data-testid="vote-arrows"] button {
+  color: var(--mikufy-text-muted) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: color var(--mikufy-transition), background-color var(--mikufy-transition);
+}
+
+button[aria-label="upvote"]:hover,
+button[aria-label="upvote"][aria-pressed="true"] {
+  color: var(--mikufy-primary) !important;
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+button[aria-label="downvote"]:hover,
+button[aria-label="downvote"][aria-pressed="true"] {
+  color: var(--mikufy-secondary) !important;
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Vote arrow SVGs when active */
+button[aria-label="upvote"][aria-pressed="true"] svg,
+button[aria-pressed="true"][aria-label="upvote"] {
+  color: var(--mikufy-primary) !important;
+  filter: drop-shadow(0 0 4px var(--mikufy-shadow-glow));
+}
+
+/* Comment button */
+button[aria-label="comment"],
+button[data-testid="comment-button"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+button[aria-label="comment"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Post title links */
+a[data-testid="post-title"],
+a[slot="full-post-link"],
+h2 a,
+a.titlebox {
+  color: var(--mikufy-primary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+a[data-testid="post-title"]:hover,
+a[slot="full-post-link"]:hover {
+  color: var(--mikufy-secondary) !important;
+}
+
+/* Sidebar */
+aside,
+div[data-testid="front-page-sidebar"],
+sidebar,
+.faceplate-sticky-container {
+  background-color: var(--mikufy-surface) !important;
+  border-left: 1px solid var(--mikufy-border) !important;
+}
+
+aside h2,
+aside h3,
+.sidebar-title,
+div[data-testid="front-page-sidebar"] h2 {
+  color: var(--mikufy-text) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Community info cards */
+div[data-testid="community-box"],
+div[data-testid="sidebar-subreddit-banner"],
+.sidebar-rule,
+faceplate-tracker[href*="/submit"] {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  background-color: var(--mikufy-card-bg) !important;
+}
+
+/* Subscribe / Join button */
+button[data-testid="subscribe-button"],
+button[aria-label="Join"],
+button.join-button {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button[data-testid="subscribe-button"]:hover,
+button[aria-label="Join"]:hover,
+button.join-button:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Flair badges */
+span[data-testid="link-flair"],
+span.linkflairlabel,
+faceplate-badge {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Tab bar */
+div[role="tablist"],
+nav[role="navigation"][aria-label="Sort"],
+div[data-testid="sort-menu"] {
+  border-bottom-color: var(--mikufy-border) !important;
+}
+
+div[role="tab"],
+button[role="tab"],
+a[role="tab"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition), border-color var(--mikufy-transition);
+}
+
+div[role="tab"]:hover,
+button[role="tab"]:hover,
+a[role="tab"]:hover {
+  color: var(--mikufy-text) !important;
+}
+
+div[role="tab"][aria-selected="true"],
+button[role="tab"][aria-selected="true"],
+a[role="tab"][aria-selected="true"] {
+  color: var(--mikufy-primary) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Comment threads */
+div[data-testid="comment"],
+shreddit-comment {
+  border-left: 2px solid var(--mikufy-border) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+shreddit-comment:hover {
+  border-left-color: var(--mikufy-primary) !important;
+}
+
+/* Award / premium icons */
+span.award-icon,
+faceplate-tooltip-trigger svg {
+  filter: drop-shadow(0 0 3px var(--mikufy-primary));
+}
+
+/* Links */
+a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* User flair */
+span[data-testid="authorFlair"],
+a[href*="/user/"] {
+  color: var(--mikufy-text-secondary) !important;
+}
+
+/* Post meta info */
+div[data-testid="post_meta_link"],
+span[data-testid="post_author_link"],
+div.flex.items-center span {
+  color: var(--mikufy-text-muted) !important;
+}
+
+/* Toast / notification */
+div[role="alert"],
+faceplate-toast {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  box-shadow: 0 4px 16px var(--mikufy-shadow) !important;
+}

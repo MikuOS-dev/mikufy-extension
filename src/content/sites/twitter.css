@@ -1,0 +1,206 @@
+/* Mikufy - Twitter/X Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Main background */
+body,
+html,
+div#react-root,
+div.css-1dbjc4n {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / top nav */
+header[role="banner"],
+nav.css-1dbjc4n[aria-label="Primary"],
+div.css-175oi2r[data-testid="TopBar"] {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar panels */
+div[role="complementary"],
+div.css-175oi2r[data-testid="sidebarColumn"],
+aside[role="complementary"] {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+}
+
+/* Sidebar cards */
+div.css-175oi2r[data-testid="card"],
+div[aria-labelledby][data-testid="tweetTextarea_0_label"],
+div.css-1dbjc4n[role="link"] {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div.css-175oi2r[data-testid="card"]:hover {
+  box-shadow: 0 2px 8px var(--mikufy-shadow) !important;
+  border-color: var(--mikufy-border-hover) !important;
+}
+
+/* Compose box */
+div[role="textbox"][data-testid="tweetTextarea_0"],
+div[aria-label="Tweet text"],
+div[aria-label="Post text"],
+div.public-DraftEditor-content {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+div[role="textbox"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Tweet / Post button */
+div[data-testid="tweetButtonInline"],
+button[data-testid="tweetButtonInline"],
+a[href="/compose/tweet"],
+a[href="/compose/post"],
+div[role="button"][data-testid="tweetButton"] {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div[data-testid="tweetButtonInline"]:hover,
+button[data-testid="tweetButtonInline"]:hover,
+div[role="button"][data-testid="tweetButton"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 10px var(--mikufy-shadow-glow) !important;
+}
+
+/* Like / Retweet / Reply buttons */
+div[data-testid="like"],
+div[data-testid="retweet"],
+div[data-testid="reply"],
+div[data-testid="unlike"] {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: 50% !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+div[data-testid="like"]:hover,
+div[data-testid="retweet"]:hover,
+div[data-testid="reply"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+div[data-testid="like"]:hover svg {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Filled like heart */
+div[data-testid="unlike"] svg {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Links */
+a[href] {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Trending items */
+div[data-testid="trend"],
+div.css-175oi2r[data-testid="cellInnerDiv"] {
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-testid="trend"]:hover,
+div.css-175oi2r[data-testid="cellInnerDiv"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Follow buttons */
+div[data-testid$="-follow"],
+button[data-testid$="-follow"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-color: var(--mikufy-primary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div[data-testid$="-follow"]:hover,
+button[data-testid$="-follow"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Border separator */
+div[role="separator"],
+div.css-1dbjc4n[aria-hidden="true"] {
+  border-color: var(--mikufy-border) !important;
+}
+
+/* Tab navigation */
+div[role="tablist"],
+a[role="tab"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition), background-color var(--mikufy-transition);
+}
+
+a[role="tab"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+a[role="tab"][aria-selected="true"],
+div[role="tab"][aria-selected="true"] {
+  color: var(--mikufy-primary) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Search input */
+input[data-testid="SearchBox_Search_Input"],
+div[aria-label="Search query"],
+input[placeholder*="Search"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+input[data-testid="SearchBox_Search_Input"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Notification badge glow */
+div[data-testid="AppTabBar_Notification_On"],
+div[aria-label="Notifications"][data-glyph="notification"]::after {
+  filter: drop-shadow(0 0 4px var(--mikufy-primary));
+}
+
+/* Message bubbles in DMs */
+div[data-testid="messageEntry"],
+div.css-1dbjc4n[class*="message"] {
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Scrollbar subtle tint */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mikufy-text-muted) !important;
+}

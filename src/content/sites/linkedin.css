@@ -1,0 +1,265 @@
+/* Mikufy - LinkedIn Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / top navigation */
+header,
+div.global-nav,
+nav[role="navigation"][aria-label="Primary navigation"],
+div.scaffold-layout__header {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Nav links */
+a.global-nav__link,
+nav[role="navigation"] a {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+a.global-nav__link:hover,
+nav[role="navigation"] a:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Active nav link */
+a.global-nav__link[aria-current="page"],
+a.global-nav__link--active {
+  color: var(--mikufy-primary) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* Search bar */
+input[aria-label="Search"],
+input[placeholder*="Search"],
+input.global-nav__search-input,
+input[type="search"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+input[aria-label="Search"]:focus,
+input.global-nav__search-input:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Post cards / feed items */
+article,
+div.feed-shared-update-v2,
+div[data-urn],
+div.reusable-feed__post-event,
+div.scaffold-finite-scroll__content > div > div {
+  background-color: var(--mikufy-card-bg) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+article:hover,
+div.feed-shared-update-v2:hover {
+  border-color: var(--mikufy-border-hover) !important;
+  box-shadow: 0 2px 12px var(--mikufy-shadow) !important;
+}
+
+/* Like / Comment / Repost / Send buttons */
+button[aria-label*="Like"],
+button[aria-label*="Comment"],
+button[aria-label*="Repost"],
+button[aria-label*="Send"],
+button.social-actions-bar__action-button {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+button[aria-label*="Like"]:hover,
+button[aria-label*="Comment"]:hover,
+button[aria-label*="Repost"]:hover,
+button[aria-label*="Send"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Liked state */
+button[aria-label*="Unlike"],
+button[aria-label="Like"][aria-pressed="true"] {
+  color: var(--mikufy-primary) !important;
+  filter: drop-shadow(0 0 4px var(--mikufy-shadow-glow));
+}
+
+/* Post author link */
+a.feed-shared-actor__name,
+a[data-tracking-control-name="public_posts_profile_name"] {
+  color: var(--mikufy-text) !important;
+  font-weight: 600;
+  transition: color var(--mikufy-transition);
+}
+
+a.feed-shared-actor__name:hover,
+a[data-tracking-control-name="public_posts_profile_name"]:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Post content links */
+div.feed-shared-text span a,
+article a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Compose box */
+div.share-box-feed-entry__trigger,
+div[class*="feed-entry-share-box"],
+div[data-testid="share-box"],
+div.ql-editor,
+div[contenteditable="true"][role="textbox"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+div.share-box-feed-entry__trigger:focus-within,
+div.ql-editor:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Post button */
+button.share-actions__primary-action,
+button[aria-label="Post"],
+button[aria-label="Comment"],
+button.artdeco-button--primary {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button.share-actions__primary-action:hover,
+button[aria-label="Post"]:hover,
+button.artdeco-button--primary:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Connect / Follow buttons */
+button[aria-label*="Connect"],
+button[aria-label*="Follow"],
+button.artdeco-button--muted,
+button.connection-item__action-btn {
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-primary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+button[aria-label*="Connect"]:hover,
+button[aria-label*="Follow"]:hover,
+button.artdeco-button--muted:hover {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Right sidebar */
+aside,
+div.scaffold-layout__aside,
+aside[role="complementary"] {
+  background-color: transparent !important;
+}
+
+aside h2,
+div.scaffold-layout__aside h2 {
+  color: var(--mikufy-text) !important;
+}
+
+aside a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Sidebar cards */
+div.ad-banner-container,
+aside > div {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  background-color: var(--mikufy-card-bg) !important;
+}
+
+/* Trending / suggested */
+div.discovery-app__list,
+div[data-view-name="trending"],
+div.entity-result {
+  transition: background-color var(--mikufy-transition);
+}
+
+div.discovery-app__list:hover,
+div.entity-result:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Profile card in sidebar */
+div.profile-card,
+div.recent-activity-item,
+div[class*="profile"] {
+  color: var(--mikufy-text) !important;
+}
+
+/* Hashtag links */
+a[href*="/hashtag/"] {
+  color: var(--mikufy-primary) !important;
+  font-weight: 600;
+}
+
+/* Notification badge */
+span.notification-badge,
+div.global-nav__badge-count {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: 50% !important;
+}
+
+/* Comment section */
+div.comments-container,
+div.comment-item {
+  border-top: 1px solid var(--mikufy-border) !important;
+}
+
+div.comment-item a {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Input in comments */
+div.comments-comment-box,
+div.ql-editor[aria-label*="comment"] {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

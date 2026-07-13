@@ -1,0 +1,260 @@
+/* Mikufy - GitHub Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Header / navbar */
+header[role="banner"],
+.AppHeader,
+#js-repo-pjax-container > div.flash flash-full,
+header.js-details-container {
+  background-color: var(--mikufy-surface) !important;
+  border-bottom: 1px solid var(--mikufy-border) !important;
+}
+
+/* Navigation links */
+header a,
+.AppHeader-link,
+header nav a,
+a[data-analytics-event] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: color var(--mikufy-transition);
+}
+
+header a:hover,
+.AppHeader-link:hover,
+header nav a:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Search bar */
+header input[type="search"],
+header .header-search-current,
+header .form-control,
+input[name="query-builder"],
+input#query-builder-test {
+  background-color: var(--mikufy-background) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+header input[type="search"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-primary.btn,
+.Button--primary,
+button[type="submit"] {
+  background-color: var(--mikufy-primary) !important;
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+.btn-primary:hover,
+.btn-primary.btn:hover,
+.Button--primary:hover,
+button[type="submit"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Secondary buttons */
+.btn-outline,
+.btn-secondary,
+.Button--secondary {
+  background-color: transparent !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+.btn-outline:hover,
+.btn-secondary:hover,
+.Button--secondary:hover {
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Repository cards */
+.Box,
+div[data-testid="repository-list-item"],
+.col-md-7,
+.flex-column.flex-justify-between {
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+.Box:hover,
+div[data-testid="repository-list-item"]:hover {
+  border-color: var(--mikufy-border-hover) !important;
+  box-shadow: 0 2px 12px var(--mikufy-shadow) !important;
+}
+
+/* Code blocks */
+pre,
+code,
+div.highlight,
+div[role="figure"] pre,
+.mr-3 code {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Code line highlight */
+tr td.highlight,
+td(blob-code blob-code-inner) {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Links in code */
+a[class*="blob"] {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Navigation tabs */
+nav[aria-label="Repository"],
+UnderlineNav,
+nav[role="navigation"][aria-label="Repository"] a {
+  border-bottom-color: transparent !important;
+  transition: color var(--mikufy-transition), border-color var(--mikufy-transition);
+}
+
+nav[aria-label="Repository"] a[aria-current="page"],
+UnderlineNav-item[aria-selected="true"],
+nav[aria-label="Repository"] a.selected {
+  color: var(--mikufy-primary) !important;
+  border-bottom-color: var(--mikufy-primary) !important;
+}
+
+/* File tree */
+.js-navigation-container .js-navigation-item,
+tr[role="row"],
+.js-details-container.Details {
+  transition: background-color var(--mikufy-transition);
+}
+
+.js-navigation-container .js-navigation-item:hover,
+tr[role="row"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Issue / PR labels */
+IssueLabel,
+span.Label,
+a[data-name="label"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+}
+
+/* Sidebar */
+aside,
+div[role="complementary"] {
+  border-color: var(--mikufy-border) !important;
+}
+
+aside h2,
+aside h3,
+div[role="complementary"] h2 {
+  color: var(--mikufy-text) !important;
+}
+
+/* Contribution graph */
+svg.js-calendar-graph rect {
+  rx: 2 !important;
+  ry: 2 !important;
+}
+
+/* Release badges */
+a[href*="releases/tag"] {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Star / Watch / Fork buttons */
+details .btn-sm,
+.btn-with-count,
+.social-count {
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+details .btn-sm:hover,
+.btn-with-count:hover {
+  border-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Dropdown menus */
+details-menu,
+.ActionList,
+.dropdown-menu {
+  background-color: var(--mikufy-surface) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  box-shadow: 0 4px 16px var(--mikufy-shadow) !important;
+}
+
+details-menu a,
+.ActionList-item {
+  color: var(--mikufy-text) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+details-menu a:hover,
+.ActionList-item:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Footer */
+footer,
+.footer {
+  border-top-color: var(--mikufy-border) !important;
+}
+
+footer a,
+.footer a {
+  color: var(--mikufy-text-secondary) !important;
+}
+
+footer a:hover {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Avatar hover glow */
+img.avatar/user,
+a[data-hovercard-type="user"]:hover img {
+  box-shadow: 0 0 0 2px var(--mikufy-primary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}

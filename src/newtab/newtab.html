@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikufy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="newtab-container">
+    <header class="top-bar">
+      <div class="clock-section">
+        <div id="clock-time" class="clock-time"></div>
+        <div id="clock-date" class="clock-date"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="miku-hero">
+        <div class="miku-hero-glow"></div>
+        <div class="miku-hero-rings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+        <div class="miku-hero-core">
+          <div class="miku-icon-large">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Miku twin tails silhouette -->
+              <defs>
+                <linearGradient id="mikuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#39C5BB"/>
+                  <stop offset="50%" style="stop-color:#E83F6F"/>
+                  <stop offset="100%" style="stop-color:#39C5BB"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Center circle -->
+              <circle cx="60" cy="60" r="55" fill="url(#mikuGrad)" opacity="0.15" filter="url(#glow)"/>
+              <circle cx="60" cy="60" r="55" stroke="url(#mikuGrad)" stroke-width="2" fill="none" opacity="0.6"/>
+              <!-- Left twin tail -->
+              <path d="M35 35 Q25 50 20 75 Q18 85 25 90 Q30 92 32 85 Q35 70 38 50" stroke="url(#mikuGrad)" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+              <!-- Right twin tail -->
+              <path d="M85 35 Q95 50 100 75 Q102 85 95 90 Q90 92 88 85 Q85 70 82 50" stroke="url(#mikuGrad)" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+              <!-- Head -->
+              <circle cx="60" cy="38" r="16" fill="url(#mikuGrad)" opacity="0.3" stroke="url(#mikuGrad)" stroke-width="2"/>
+              <!-- Hair clips -->
+              <rect x="42" y="28" width="6" height="3" rx="1.5" fill="#E83F6F" transform="rotate(-20 45 29)"/>
+              <rect x="72" y="28" width="6" height="3" rx="1.5" fill="#E83F6F" transform="rotate(20 75 29)"/>
+              <!-- Music notes -->
+              <text x="30" y="20" font-size="12" fill="#39C5BB" opacity="0.5" filter="url(#glow)">♪</text>
+              <text x="85" y="22" font-size="10" fill="#E83F6F" opacity="0.4" filter="url(#glow)">♫</text>
+              <text x="55" y="105" font-size="11" fill="#39C5BB" opacity="0.4" filter="url(#glow)">♬</text>
+              <!-- Sparkles -->
+              <circle cx="15" cy="45" r="2" fill="#FFFFFF" opacity="0.6"/>
+              <circle cx="105" cy="45" r="2" fill="#FFFFFF" opacity="0.6"/>
+              <circle cx="60" cy="110" r="1.5" fill="#FFFFFF" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="greeting-section">
+        <h1 id="greeting-text" class="greeting-text"></h1>
+        <p id="greeting-subtitle" class="greeting-subtitle"></p>
+      </div>
+
+      <div class="search-section">
+        <form id="search-form" class="search-form" autocomplete="off">
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="search-input" class="search-input" type="text" placeholder="Pesquisar na web..." autofocus>
+            <div class="search-miku-deco">♪</div>
+          </div>
+        </form>
+      </div>
+
+      <div class="quick-links-section">
+        <h2 class="section-label">Links Rápidos</h2>
+        <div id="quick-links-grid" class="quick-links-grid"></div>
+      </div>
+
+      <div class="quote-section">
+        <div class="quote-card">
+          <div class="quote-inner">
+            <span class="quote-deco quote-deco-left">♫</span>
+            <div id="quote-content" class="quote-content">
+              <p id="quote-text" class="quote-text"></p>
+              <p id="quote-translation" class="quote-translation"></p>
+              <p id="quote-song" class="quote-song"></p>
+            </div>
+            <span class="quote-deco quote-deco-right">♫</span>
+          </div>
+          <button id="quote-refresh" class="quote-refresh" title="Nova frase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="widgets-bar">
+      <div class="widgets-row">
+        <div class="widget widget-music glass-card">
+          <div class="widget-header">
+            <span class="widget-title">♫ Música</span>
+          </div>
+          <div class="music-player">
+            <div class="music-track-info">
+              <span id="music-track-name" class="music-track-name">Nenhuma faixa</span>
+              <span id="music-track-artist" class="music-track-artist"></span>
+            </div>
+            <div class="music-progress-bar">
+              <div id="music-progress-fill" class="music-progress-fill"></div>
+              <input id="music-progress" class="music-progress-input" type="range" min="0" max="100" value="0">
+            </div>
+            <div class="music-time">
+              <span id="music-time-current">0:00</span>
+              <span id="music-time-total">0:00</span>
+            </div>
+            <div class="music-controls">
+              <button id="music-prev" class="music-btn" title="Anterior">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+              <button id="music-play" class="music-btn music-btn-play" title="Tocar">
+                <svg id="music-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="music-pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button id="music-next" class="music-btn" title="Próxima">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+              <div class="music-volume">
+                <svg class="music-volume-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                <input id="music-volume" class="music-volume-input" type="range" min="0" max="100" value="50">
+              </div>
+            </div>
+          </div>
+          <audio id="music-audio" preload="auto"></audio>
+        </div>
+
+        <div class="widget widget-todo glass-card">
+          <div class="widget-header">
+            <span class="widget-title">✓ Tarefas</span>
+          </div>
+          <div class="todo-section">
+            <form id="todo-form" class="todo-form">
+              <input id="todo-input" class="todo-input" type="text" placeholder="Nova tarefa..." maxlength="100">
+              <button id="todo-add-btn" class="todo-add-btn" type="submit" title="Adicionar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </form>
+            <ul id="todo-list" class="todo-list"></ul>
+          </div>
+        </div>
+
+        <div class="widget widget-notes glass-card">
+          <div class="widget-header">
+            <span class="widget-title">📝 Notas</span>
+            <button id="note-add-btn" class="note-add-btn" title="Nova nota">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div id="notes-container" class="notes-container"></div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="theme-switcher" id="theme-switcher">
+      <button class="theme-pill" data-theme="classic" title="Miku Clássica">
+        <span class="theme-dot" style="background: #39C5BB;"></span>
+      </button>
+      <button class="theme-pill theme-pill-locked" data-theme="brazilian" title="Miku Brasileira - Em breve" disabled>
+        <span class="theme-dot" style="background: #009C3B;"></span>
+        <span class="theme-coming-soon">soon</span>
+      </button>
+      <button class="theme-pill theme-pill-locked" data-theme="vampire" title="Miku Vampira - Em breve" disabled>
+        <span class="theme-dot" style="background: #8B0000;"></span>
+        <span class="theme-coming-soon">soon</span>
+      </button>
+      <button class="theme-pill theme-pill-locked" data-theme="teto" title="Kasane Teto - Em breve" disabled>
+        <span class="theme-dot" style="background: #E74C3C;"></span>
+        <span class="theme-coming-soon">soon</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="../utils/browser-polyfill.js"></script>
+  <script src="../themes/base.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="phrases.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

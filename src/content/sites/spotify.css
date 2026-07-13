@@ -1,0 +1,263 @@
+/* Mikufy - Spotify Web Player Theme */
+:root {
+  --mikufy-transition: 0.2s ease;
+}
+
+/* Body */
+body,
+html,
+div[data-testid="app-container"] {
+  background-color: var(--mikufy-background) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Sidebar - Navigation */
+nav[data-testid="sidebar"],
+div[data-testid="sidebar"],
+aside[data-testid="sidebar"] {
+  background-color: var(--mikufy-surface) !important;
+  border-right: 1px solid var(--mikufy-border) !important;
+}
+
+/* Sidebar links / items */
+a[data-testid="library-link"],
+a[href="/collection"],
+button[data-testid="home-link"],
+button[data-testid="search-link"],
+div[data-testid="sidebar-item"],
+a[class*="SidebarLink"],
+a[class*="link"] {
+  color: var(--mikufy-text-secondary) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), color var(--mikufy-transition);
+}
+
+a[data-testid="library-link"]:hover,
+button[data-testid="home-link"]:hover,
+button[data-testid="search-link"]:hover,
+div[data-testid="sidebar-item"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  color: var(--mikufy-text) !important;
+}
+
+/* Active sidebar item */
+a[data-testid="home-link"][aria-current="page"],
+button[data-testid="home-link"][aria-current="page"],
+a[data-testid="library-link"][aria-current="page"] {
+  color: var(--mikufy-text) !important;
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Sidebar playlist items */
+div[data-testid="sidebar-item"] a,
+div[class*="sidebar-item-container"] {
+  color: var(--mikufy-text-secondary) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-testid="sidebar-item"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Playlist / Album cards */
+div[data-testid="card-click-target"],
+div[data-testid="playlist-card"],
+a[data-testid="card-click-target"],
+div[class*="CardInner"] {
+  background-color: var(--mikufy-card-bg) !important;
+  border: 1px solid var(--mikufy-border) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+div[data-testid="card-click-target"]:hover,
+a[data-testid="card-click-target"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+  box-shadow: 0 4px 16px var(--mikufy-shadow) !important;
+}
+
+/* Play button on cards */
+button[data-testid="play-button"],
+div[data-testid="play-button"],
+button[aria-label="Play"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: 50% !important;
+  transition: background-color var(--mikufy-transition), transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button[data-testid="play-button"]:hover,
+div[data-testid="play-button"]:hover,
+button[aria-label="Play"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 4px 12px var(--mikufy-shadow-glow) !important;
+}
+
+/* Player bar at bottom */
+div[data-testid="player-progressbar-container"],
+div[data-testid="now-playing-bar"],
+footer[data-testid="player-bar"] {
+  background-color: var(--mikufy-surface) !important;
+  border-top: 1px solid var(--mikufy-border) !important;
+}
+
+/* Progress bar */
+div[data-testid="player-progress-bar"],
+input[type="range"][aria-label="Playback progress"] {
+  accent-color: var(--mikufy-primary) !important;
+}
+
+div[data-testid="player-progress-bar"]::-webkit-slider-thumb {
+  background-color: var(--mikufy-primary) !important;
+}
+
+/* Playback controls */
+button[data-testid="play-pause-button"],
+button[aria-label="Pause"],
+button[aria-label="Play"] {
+  color: var(--mikufy-text) !important;
+  transition: transform 0.2s ease;
+}
+
+button[data-testid="play-pause-button"]:hover,
+button[aria-label="Pause"]:hover,
+button[aria-label="Play"]:hover {
+  transform: scale(1.06) !important;
+  color: var(--mikufy-primary) !important;
+}
+
+/* Volume slider */
+button[data-testid="volume-button"],
+input[type="range"][aria-label="Volume"] {
+  accent-color: var(--mikufy-primary) !important;
+}
+
+/* Shuffle / Repeat buttons */
+button[data-testid="shuffle-button"],
+button[data-testid="repeat-button"] {
+  color: var(--mikufy-text-muted) !important;
+  transition: color var(--mikufy-transition);
+}
+
+button[data-testid="shuffle-button"]:hover,
+button[data-testid="repeat-button"]:hover {
+  color: var(--mikufy-text) !important;
+}
+
+button[data-testid="shuffle-button"][aria-checked="true"],
+button[data-testid="repeat-button"][aria-checked="true"],
+button[data-testid="shuffle-button"][aria-label*="Shuffle on"],
+button[data-testid="repeat-button"][aria-label*="Repeat on"] {
+  color: var(--mikufy-primary) !important;
+  filter: drop-shadow(0 0 4px var(--mikufy-shadow-glow));
+}
+
+/* Now playing info */
+div[data-testid="now-playing-track"] a,
+div[data-testid="tracklist-row"] a {
+  color: var(--mikufy-text) !important;
+  transition: color var(--mikufy-transition);
+}
+
+div[data-testid="now-playing-track"] a:hover,
+div[data-testid="tracklist-row"] a:hover {
+  color: var(--mikufy-primary) !important;
+  text-decoration: underline;
+}
+
+/* Track list */
+div[data-testid="tracklist-container"] {
+  border-radius: var(--mikufy-radius) !important;
+}
+
+div[data-testid="tracklist-row"] {
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition);
+}
+
+div[data-testid="tracklist-row"]:hover {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+/* Currently playing track */
+div[data-testid="tracklist-row"][aria-current="true"] {
+  background-color: var(--mikufy-surface-hover) !important;
+}
+
+div[data-testid="tracklist-row"][aria-current="true"] span {
+  color: var(--mikufy-primary) !important;
+}
+
+/* Liked heart */
+button[aria-label*="Remove from"],
+button[data-testid="heart-button"] {
+  color: var(--mikufy-primary) !important;
+}
+
+button[aria-label*="Save to"],
+button[data-testid="heart-button"][aria-checked="false"] {
+  color: var(--mikufy-text-secondary) !important;
+}
+
+/* Search input */
+div[data-testid="search-bar"] input,
+input[aria-label="Search"],
+input[placeholder*="Search"] {
+  background-color: var(--mikufy-surface) !important;
+  border-color: var(--mikufy-border) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: border-color var(--mikufy-transition);
+}
+
+div[data-testid="search-bar"] input:focus,
+input[aria-label="Search"]:focus {
+  border-color: var(--mikufy-primary) !important;
+  box-shadow: 0 0 0 2px var(--mikufy-shadow-glow) !important;
+}
+
+/* Genre cards */
+div[data-testid="genre-card"],
+a[href*="/genre/"] {
+  border-radius: var(--mikufy-radius) !important;
+  transition: transform 0.2s ease;
+}
+
+div[data-testid="genre-card"]:hover {
+  transform: scale(1.02);
+}
+
+/* Artist page follow */
+button[data-testid="follow-button"] {
+  background-color: var(--mikufy-primary) !important;
+  color: var(--mikufy-text) !important;
+  border-radius: var(--mikufy-radius) !important;
+  transition: background-color var(--mikufy-transition), box-shadow var(--mikufy-transition);
+}
+
+button[data-testid="follow-button"]:hover {
+  background-color: var(--mikufy-secondary) !important;
+  box-shadow: 0 2px 8px var(--mikufy-shadow-glow) !important;
+}
+
+/* Queue / sidebar panel */
+div[data-testid="queue-container"],
+div[data-testid="right-sidebar"] {
+  border-left: 1px solid var(--mikufy-border) !important;
+  background-color: var(--mikufy-surface) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mikufy-border) !important;
+  border-radius: 3px !important;
+}
